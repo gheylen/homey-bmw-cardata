@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Charge limit",
+    "nl": "Laadlimiet",
+    "de": "Ladelimit",
+    "fr": "Limite de charge",
+    "es": "Límite de carga"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/battery.svg",
+  "units": {
+    "en": "%",
+    "nl": "%",
+    "de": "%",
+    "fr": "%",
+    "es": "%"
+  },
+  "decimals": 0
+}

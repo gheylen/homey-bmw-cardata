@@ -1,0 +1,14 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Dashboard warning",
+    "nl": "Waarschuwing op dashboard",
+    "de": "Warnung im Cockpit",
+    "fr": "Alerte au tableau de bord",
+    "es": "Aviso en el cuadro de mandos"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/alarm.svg"
+}

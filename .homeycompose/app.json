@@ -1,0 +1,88 @@
+{
+  "id": "com.glennheylen.bmwcardata",
+  "version": "1.0.0",
+  "compatibility": ">=12.9.0",
+  "sdk": 3,
+  "runtime": "nodejs",
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "CarData for BMW/MINI",
+    "nl": "CarData voor BMW/MINI",
+    "de": "CarData für BMW/MINI",
+    "fr": "CarData pour BMW/MINI",
+    "es": "CarData para BMW/MINI"
+  },
+  "description": {
+    "en": "Know how your car is doing before you leave home",
+    "nl": "Weet hoe je auto erbij staat voordat je vertrekt",
+    "de": "Sieh, wie es deinem Auto geht, bevor du losfährst",
+    "fr": "Sachez dans quel état est votre voiture avant de partir",
+    "es": "Descubre cómo está tu coche antes de salir de casa"
+  },
+  "category": [
+    "tools"
+  ],
+  "tags": {
+    "en": [
+      "bmw",
+      "mini",
+      "car",
+      "cardata",
+      "fuel"
+    ],
+    "nl": [
+      "bmw",
+      "mini",
+      "auto",
+      "cardata",
+      "brandstof"
+    ],
+    "de": [
+      "bmw",
+      "mini",
+      "auto",
+      "cardata",
+      "kraftstoff"
+    ],
+    "fr": [
+      "bmw",
+      "mini",
+      "voiture",
+      "cardata",
+      "carburant"
+    ],
+    "es": [
+      "bmw",
+      "mini",
+      "coche",
+      "cardata",
+      "combustible"
+    ]
+  },
+  "permissions": [
+    "homey:manager:geolocation"
+  ],
+  "brandColor": "#1F4E8C",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "gheylen"
+  },
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    }
+  },
+  "source": "https://github.com/gheylen/homey-bmw-cardata",
+  "homepage": "https://github.com/gheylen/homey-bmw-cardata",
+  "support": "https://github.com/gheylen/homey-bmw-cardata/issues",
+  "bugs": {
+    "url": "https://github.com/gheylen/homey-bmw-cardata/issues"
+  }
+}

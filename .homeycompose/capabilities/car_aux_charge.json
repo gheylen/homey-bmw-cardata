@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "12 V battery level",
+    "nl": "Niveau 12V-accu",
+    "de": "Ladestand der 12-V-Batterie",
+    "fr": "Niveau de la batterie 12 V",
+    "es": "Nivel de la batería de 12 V"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/battery.svg",
+  "units": {
+    "en": "%",
+    "nl": "%",
+    "de": "%",
+    "fr": "%",
+    "es": "%"
+  },
+  "decimals": 0
+}

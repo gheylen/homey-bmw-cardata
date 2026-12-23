@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Fuel in tank",
+    "nl": "Brandstof in tank",
+    "de": "Kraftstoff im Tank",
+    "fr": "Carburant dans le réservoir",
+    "es": "Combustible en el depósito"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/fuel.svg",
+  "units": {
+    "en": "L",
+    "nl": "L",
+    "de": "L",
+    "fr": "L",
+    "es": "L"
+  },
+  "decimals": 1
+}

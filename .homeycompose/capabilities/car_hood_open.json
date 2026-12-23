@@ -1,0 +1,29 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Bonnet open",
+    "nl": "Motorkap open",
+    "de": "Motorhaube offen",
+    "fr": "Capot ouvert",
+    "es": "Capó abierto"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/bonnet.svg",
+  "insightsTitleTrue": {
+    "en": "Open",
+    "nl": "Open",
+    "de": "Offen",
+    "fr": "Ouvert",
+    "es": "Abierto"
+  },
+  "insightsTitleFalse": {
+    "en": "Closed",
+    "nl": "Gesloten",
+    "de": "Geschlossen",
+    "fr": "Fermé",
+    "es": "Cerrado"
+  }
+}

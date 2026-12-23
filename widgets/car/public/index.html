@@ -1,0 +1,126 @@
+<html>
+<head>
+  <style>
+    :root { --cd-good: #237032; --cd-warn: #b54708; --cd-level: #1f4e8c; --cd-track: rgba(128, 128, 128, .22); }
+    .homey-dark-mode { --cd-good: #69db7c; --cd-warn: #ffb35c; --cd-level: #82b1ea; }
+    body { margin: 0; }
+    .hidden { display: none !important; }
+    .head, .levels > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .head { flex-wrap: wrap; gap: 0 12px; }
+    .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lock { flex: none; font-size: var(--homey-font-size-small); }
+    .range { margin-top: 10px; font-size: 32px; font-weight: 600; line-height: 1.15; }
+    .range small { font-size: var(--homey-font-size-default); font-weight: 400; color: var(--homey-text-color-light); }
+    .levels { margin-top: 8px; font-size: var(--homey-font-size-small); }
+    .bar { height: 6px; margin: 4px 0 8px; border-radius: 3px; background: var(--cd-track); overflow: hidden; }
+    .bar i { display: block; height: 100%; border-radius: 3px; background: var(--cd-level); }
+    .line { margin-top: 6px; font-size: var(--homey-font-size-small); }
+    .soft { color: var(--homey-text-color-light); }
+    .good { color: var(--cd-good); }
+    .warn { color: var(--cd-warn); font-weight: 600; }
+    .msg { padding: 24px 0; text-align: center; font-size: var(--homey-font-size-small); }
+  </style>
+</head>
+<body class="homey-widget">
+  <div id="msg" class="msg soft" role="status"></div>
+  <div id="main" class="hidden">
+    <div class="head"><div id="name" class="name"></div><div id="lock" class="lock"></div></div>
+    <div id="range" class="range"></div>
+    <div id="levels" class="levels"></div>
+    <div id="lines"></div>
+    <div id="age" class="line soft"></div>
+  </div>
+
+  <script type="text/javascript">
+    function onHomeyReady(Homey) {
+      var $ = function (id) { return document.getElementById(id); };
+      var t = function (key, tokens) { return Homey.__('widget.' + key, tokens); };
+      var locale = t('locale');
+      var device = (Homey.getSettings() || {}).device;
+      var height = 0;
+      var ready = false;
+      var last = null;
+
+      function number(value, decimals) { return value.toLocaleString(locale, { maximumFractionDigits: decimals || 0 }); }
+      function add(parent, className, text) {
+        var element = document.createElement('div');
+        element.className = className;
+        element.textContent = text;
+        parent.appendChild(element);
+        return element;
+      }
+      function level(label, percent, extra) {
+        var row = add($('levels'), '', '');
+        add(row, 'soft', label);
+        add(row, '', [percent === null ? null : (percent / 100).toLocaleString(locale, { style: 'percent' }), extra].filter(Boolean).join(' · '));
+        if (percent !== null) add($('levels'), 'bar', '').appendChild(document.createElement('i')).style.width = percent + '%';
+      }
+      function duration(minutes) {
+        var hours = Math.floor(minutes / 60);
+        return hours ? t('hours', { hours: hours, minutes: Math.round(minutes % 60) }) : t('minutes', { minutes: Math.round(minutes) });
+      }
+      function age(ms) {
+        var at = new Date(ms);
+        var today = at.toDateString() === new Date().toDateString();
+        return at.toLocaleString(locale, today ? { hour: '2-digit', minute: '2-digit' } : { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      }
+      function render(car) {
+        var problem = !car || car.error ? t((car && car.error) || 'failed') : '';
+        $('msg').textContent = problem;
+        $('msg').classList.toggle('hidden', !problem);
+        $('main').classList.toggle('hidden', Boolean(problem));
+        if (problem) return;
+        $('name').textContent = car.name;
+        // a lock reported before the last drive is history, not a reassurance
+        $('lock').textContent = !car.lock ? '' : car.lockAt ? t('lock_old', { lock: t('lock_' + car.lock), time: age(car.lockAt) }) : t('lock_' + car.lock);
+        $('lock').className = 'lock ' + (car.lockAt ? 'soft' : car.lock === 'locked' || car.lock === 'secured' ? 'good' : 'warn');
+        $('range').textContent = car.range === null ? '' : number(car.range) + ' ';
+        if (car.range !== null) {
+          var unit = document.createElement('small');
+          unit.textContent = car.electricRange === null ? t('range') : t('range_both', { electric: number(car.electricRange) });
+          $('range').appendChild(unit);
+        }
+        $('levels').textContent = '';
+        if (car.battery !== null) level(t('battery'), car.battery);
+        if (car.fuel !== null || car.litres !== null) level(t('fuel'), car.fuel, car.litres === null ? null : number(car.litres) + ' L');
+        $('lines').textContent = '';
+        if (car.alarm) add($('lines'), 'line warn', t('alarm'));
+        if (car.open.length) add($('lines'), 'line warn', t('open', { parts: car.open.map(function (part) { return Homey.__('parts.' + part); }).join(', ') }));
+        else if (car.closed) add($('lines'), 'line good', t('closed'));
+        if (car.tyresLow) add($('lines'), 'line warn', t('tyres_low'));
+        if (car.charging === 'plugged_in_charging') {
+          add($('lines'), 'line', [t('charging'), car.power ? number(car.power, 1) + ' kW' : null, car.minutes ? t('ready_in', { time: duration(car.minutes) }) : null].filter(Boolean).join(' · '));
+        } else if (car.charging === 'plugged_in' || car.charging === 'plugged_in_paused') {
+          add($('lines'), 'line soft', t(car.charging));
+        }
+        if (!car.available) add($('lines'), 'line warn', t('unavailable'));
+        $('age').textContent = car.dataAt ? t('data', { time: age(car.dataAt) }) : t('no_data');
+      }
+      function fit() {
+        var style = getComputedStyle(document.body);
+        var shown = $('main').classList.contains('hidden') ? $('msg') : $('main');
+        var needed = Math.ceil(shown.getBoundingClientRect().bottom + window.scrollY + (parseFloat(style.paddingBottom) || 0));
+        if (needed <= 0 || needed === height) return;
+        height = needed;
+        if (ready) Homey.setHeight(height);
+      }
+      function load() {
+        Homey.api('GET', '/?device=' + encodeURIComponent((device && device.id) || '')).then(function (car) {
+          last = car;
+          render(car);
+        }).catch(function () {
+          if (!last) render(null);
+        }).then(function () {
+          fit();
+          if (ready) return;
+          ready = true;
+          Homey.ready({ height: height });
+        });
+      }
+      load();
+      setInterval(load, 60 * 1000);
+      window.addEventListener('resize', fit);
+    }
+  </script>
+</body>
+</html>

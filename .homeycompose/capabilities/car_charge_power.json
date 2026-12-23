@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Charging power",
+    "nl": "Laadvermogen",
+    "de": "Ladeleistung",
+    "fr": "Puissance de charge",
+    "es": "Potencia de carga"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/plug.svg",
+  "units": {
+    "en": "kW",
+    "nl": "kW",
+    "de": "kW",
+    "fr": "kW",
+    "es": "kW"
+  },
+  "decimals": 1
+}

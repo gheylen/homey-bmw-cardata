@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Energy of last charge",
+    "nl": "Energie laatste laadbeurt",
+    "de": "Energie des letzten Ladevorgangs",
+    "fr": "Énergie de la dernière charge",
+    "es": "Energía de la última carga"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/plug.svg",
+  "units": {
+    "en": "kWh",
+    "nl": "kWh",
+    "de": "kWh",
+    "fr": "kWh",
+    "es": "kWh"
+  },
+  "decimals": 2
+}

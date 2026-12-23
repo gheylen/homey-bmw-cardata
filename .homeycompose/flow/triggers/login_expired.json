@@ -1,0 +1,17 @@
+{
+  "id": "login_expired",
+  "title": {
+    "en": "The login expired",
+    "nl": "De login is verlopen",
+    "de": "Die Anmeldung ist abgelaufen",
+    "fr": "La connexion a expiré",
+    "es": "La sesión ha caducado"
+  },
+  "hint": {
+    "en": "Starts once when BMW no longer accepts the login. Log in again: open the car, Settings, Repair.",
+    "nl": "Gaat één keer af wanneer BMW de login niet meer accepteert. Log opnieuw in: open de auto, Instellingen, Repareren.",
+    "de": "Startet einmal, wenn BMW die Anmeldung nicht mehr akzeptiert. Melde dich erneut an: Öffne das Auto, Einstellungen, Reparieren.",
+    "fr": "Se déclenche une fois quand BMW n'accepte plus la connexion. Reconnectez-vous : ouvrez la voiture, Paramètres, Réparer.",
+    "es": "Se activa una vez cuando BMW ya no acepta la sesión. Inicia sesión de nuevo: abre el coche, Ajustes, Reparar."
+  }
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  <style>
+    :root { color-scheme: light dark; --bg: #fff; --fg: #1d2329; --muted: #5f6b76; --line: #e3e7eb; --card: #f6f8fa; --ok: #237032; --bad: #c92a2a; --accent: #1f4e8c; --on-accent: #fff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #16191d; --fg: #e8ecef; --muted: #9aa5b1; --line: #2c3238; --card: #1e2227; --ok: #69db7c; --bad: #ff8787; --accent: #82b1ea; --on-accent: #10202e; }
+    }
+    body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg); font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    h2 { font-size: 15px; margin: 20px 0 8px; }
+    .muted { margin: 0 0 12px; color: var(--muted); }
+    .card { margin-bottom: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+    .name { font-weight: 600; margin-bottom: 4px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+    .row span:first-child { color: var(--muted); }
+    .row span:last-child { text-align: right; overflow-wrap: anywhere; }
+    .row .ok { color: var(--ok); } .row .bad, #error { color: var(--bad); }
+    .line { padding: 4px 0; font-size: 12px; overflow-wrap: anywhere; }
+    button { margin: 12px 0 8px; padding: 10px 14px; border: 0; border-radius: 8px; background: var(--accent); color: var(--on-accent); font: inherit; }
+    textarea { box-sizing: border-box; width: 100%; height: 140px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); font: 11px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <h1 data-text="title"></h1>
+  <p class="muted" data-text="intro"></p>
+  <p id="error" role="alert"></p>
+  <div id="accounts"></div>
+  <h2 data-text="cars"></h2>
+  <div id="cars"></div>
+  <h2 data-text="events"></h2>
+  <div id="events" class="card"></div>
+  <button id="copy" type="button" data-text="copy"></button>
+  <p class="muted" id="hint" role="status" data-text="copy_hint"></p>
+  <textarea id="text" readonly></textarea>
+
+  <script type="text/javascript">
+    function onHomeyReady(Homey) {
+      var byId = function (id) { return document.getElementById(id); };
+      var t = function (key) { return Homey.__('settings.' + key); };
+      var time = function (ms) { return ms ? new Date(ms).toLocaleString(t('locale'), { dateStyle: 'short', timeStyle: 'short' }) : t('never'); };
+
+      function add(parent, className, text) {
+        var element = document.createElement('div');
+        element.className = className;
+        element.textContent = text || '';
+        parent.appendChild(element);
+        return element;
+      }
+      function row(card, label, value, className) {
+        var line = add(card, 'row');
+        [label, value].forEach(function (text, i) {
+          var span = document.createElement('span');
+          span.textContent = text;
+          if (i === 1 && className) span.className = className;
+          line.appendChild(span);
+        });
+      }
+      function render(status) {
+        status.accounts.forEach(function (account, i) {
+          var card = add(byId('accounts'), 'card');
+          add(card, 'name', t('account') + (status.accounts.length > 1 ? ' ' + (i + 1) : ''));
+          row(card, t('signed_in'), t(account.signedIn ? 'yes' : 'repair'), account.signedIn ? 'ok' : 'bad');
+          // right after a start nobody has asked BMW anything yet
+          if (account.problem || account.answered) row(card, t('service'), account.problem ? t('service_since').replace('__what__', Homey.__('errors.' + account.problem.code)).replace('__time__', time(account.problem.since)) : t('service_ok'), account.problem ? 'bad' : 'ok');
+          row(card, t('live'), t(!account.canStream && account.signedIn ? 'no_stream' : account.streaming ? 'connected' : 'not_connected'), account.streaming ? 'ok' : '');
+          row(card, t('requests'), account.requestsLeft > 10 ? String(account.requestsLeft) : t('requests_low').replace('__left__', account.requestsLeft).replace('__time__', time(account.resetAt)));
+          row(card, t('last_poll'), time(account.lastPoll));
+        });
+        status.cars.forEach(function (car) {
+          var card = add(byId('cars'), 'card');
+          add(card, 'name', car.name);
+          row(card, t('data'), time(car.dataAt));
+          if (car.live && car.canStream) row(card, t('last_live'), car.liveAt ? time(car.liveAt) : t('no_live'));
+        });
+        if (status.cars.length === 0) add(byId('cars'), 'card', t('no_cars'));
+        status.events.forEach(function (event) { add(byId('events'), 'line', time(event.at) + '  ' + event.text); });
+        if (status.events.length === 0) add(byId('events'), 'line', t('no_events'));
+        byId('text').value = status.text;
+      }
+      function copyBySelection() {
+        byId('text').select();
+        var done = false;
+        try { done = document.execCommand('copy'); } catch (err) { done = false; }
+        byId('hint').textContent = t(done ? 'copied' : 'copy_failed');
+      }
+
+      document.documentElement.lang = t('locale');
+      document.querySelectorAll('[data-text]').forEach(function (element) { element.textContent = t(element.getAttribute('data-text')); });
+      byId('text').setAttribute('aria-label', t('diagnostics'));
+      byId('copy').addEventListener('click', function () {
+        if (!navigator.clipboard) {
+          copyBySelection();
+          return;
+        }
+        navigator.clipboard.writeText(byId('text').value).then(function () { byId('hint').textContent = t('copied'); }, copyBySelection);
+      });
+      Homey.api('GET', '/status', null, function (err, status) {
+        if (err || !status) byId('error').textContent = t('load_failed');
+        else render(status);
+        Homey.ready();
+      });
+    }
+  </script>
+</body>
+</html>

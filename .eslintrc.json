@@ -1,0 +1,17 @@
+{
+  "extends": "athom/homey-app",
+  "overrides": [
+    {
+      "files": [
+        "test/**/*.js"
+      ],
+      "rules": {
+        "@typescript-eslint/no-floating-promises": "off",
+        "mocha/no-sibling-hooks": "off",
+        "mocha/no-top-level-hooks": "off",
+        "max-classes-per-file": "off",
+        "no-promise-executor-return": "off"
+      }
+    }
+  ]
+}

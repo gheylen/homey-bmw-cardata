@@ -1,0 +1,29 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Alarm sounding",
+    "nl": "Alarm gaat af",
+    "de": "Alarm ausgelöst",
+    "fr": "Alarme déclenchée",
+    "es": "Alarma sonando"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/alarm.svg",
+  "insightsTitleTrue": {
+    "en": "Sounding",
+    "nl": "Gaat af",
+    "de": "Ausgelöst",
+    "fr": "Déclenchée",
+    "es": "Sonando"
+  },
+  "insightsTitleFalse": {
+    "en": "Silent",
+    "nl": "Stil",
+    "de": "Aus",
+    "fr": "Silencieuse",
+    "es": "En silencio"
+  }
+}

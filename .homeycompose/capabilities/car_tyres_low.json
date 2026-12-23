@@ -1,0 +1,29 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Tyre pressure low",
+    "nl": "Bandenspanning te laag",
+    "de": "Reifendruck zu niedrig",
+    "fr": "Pression des pneus trop basse",
+    "es": "Presión de los neumáticos baja"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/tyre.svg",
+  "insightsTitleTrue": {
+    "en": "Too low",
+    "nl": "Te laag",
+    "de": "Zu niedrig",
+    "fr": "Trop basse",
+    "es": "Demasiado baja"
+  },
+  "insightsTitleFalse": {
+    "en": "Normal",
+    "nl": "Normaal",
+    "de": "Normal",
+    "fr": "Normale",
+    "es": "Normal"
+  }
+}

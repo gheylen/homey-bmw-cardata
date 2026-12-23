@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Charging time left",
+    "nl": "Resterende laadtijd",
+    "de": "Restliche Ladezeit",
+    "fr": "Temps de charge restant",
+    "es": "Tiempo de carga restante"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/clock.svg",
+  "units": {
+    "en": "min",
+    "nl": "min",
+    "de": "min",
+    "fr": "min",
+    "es": "min"
+  },
+  "decimals": 0
+}

@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Distance to new tyres",
+    "nl": "Afstand tot nieuwe banden",
+    "de": "Strecke bis zu neuen Reifen",
+    "fr": "Distance avant remplacement des pneus",
+    "es": "Distancia hasta el cambio de neumáticos"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/tyre.svg",
+  "units": {
+    "en": "km",
+    "nl": "km",
+    "de": "km",
+    "fr": "km",
+    "es": "km"
+  },
+  "decimals": 0
+}

@@ -1,0 +1,36 @@
+{
+  "name": {
+    "en": "BMW or MINI",
+    "nl": "BMW of MINI",
+    "de": "BMW oder MINI",
+    "fr": "BMW ou MINI",
+    "es": "BMW o MINI"
+  },
+  "height": 190,
+  "settings": [
+    {
+      "id": "device",
+      "type": "autocomplete",
+      "title": {
+        "en": "Car",
+        "nl": "Auto",
+        "de": "Auto",
+        "fr": "Voiture",
+        "es": "Coche"
+      },
+      "hint": {
+        "en": "Leave empty when you have one car.",
+        "nl": "Laat leeg als je één auto hebt.",
+        "de": "Leer lassen, wenn du nur ein Auto hast.",
+        "fr": "Laissez vide si vous n'avez qu'une voiture.",
+        "es": "Déjalo vacío si tienes un solo coche."
+      }
+    }
+  ],
+  "api": {
+    "get": {
+      "method": "GET",
+      "path": "/"
+    }
+  }
+}

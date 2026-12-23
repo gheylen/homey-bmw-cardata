@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Distance to service",
+    "nl": "Afstand tot onderhoud",
+    "de": "Strecke bis zum Service",
+    "fr": "Distance avant l'entretien",
+    "es": "Distancia hasta el mantenimiento"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/wrench.svg",
+  "units": {
+    "en": "km",
+    "nl": "km",
+    "de": "km",
+    "fr": "km",
+    "es": "km"
+  },
+  "decimals": 0
+}

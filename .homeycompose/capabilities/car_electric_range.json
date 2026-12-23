@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Electric range",
+    "nl": "Elektrisch bereik",
+    "de": "Elektrische Reichweite",
+    "fr": "Autonomie électrique",
+    "es": "Autonomía eléctrica"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/range.svg",
+  "units": {
+    "en": "km",
+    "nl": "km",
+    "de": "km",
+    "fr": "km",
+    "es": "km"
+  },
+  "decimals": 0
+}

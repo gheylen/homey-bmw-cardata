@@ -1,0 +1,46 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Tyres",
+    "nl": "Banden",
+    "de": "Reifen",
+    "fr": "Pneus",
+    "es": "Neumáticos"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/tyre.svg",
+  "values": [
+    {
+      "id": "summer",
+      "title": {
+        "en": "Summer tyres",
+        "nl": "Zomerbanden",
+        "de": "Sommerreifen",
+        "fr": "Pneus été",
+        "es": "Neumáticos de verano"
+      }
+    },
+    {
+      "id": "winter",
+      "title": {
+        "en": "Winter tyres",
+        "nl": "Winterbanden",
+        "de": "Winterreifen",
+        "fr": "Pneus hiver",
+        "es": "Neumáticos de invierno"
+      }
+    },
+    {
+      "id": "all_season",
+      "title": {
+        "en": "All-season tyres",
+        "nl": "Vierseizoenenbanden",
+        "de": "Ganzjahresreifen",
+        "fr": "Pneus toutes saisons",
+        "es": "Neumáticos para todo el año"
+      }
+    }
+  ]
+}

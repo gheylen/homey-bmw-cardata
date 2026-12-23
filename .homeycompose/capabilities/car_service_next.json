@@ -1,0 +1,14 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Next service item",
+    "nl": "Volgend onderhoudspunt",
+    "de": "Nächste Servicearbeit",
+    "fr": "Prochain point d'entretien",
+    "es": "Próximo punto de mantenimiento"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/wrench.svg"
+}

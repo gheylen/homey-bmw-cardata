@@ -1,0 +1,14 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Last data",
+    "nl": "Laatste gegevens",
+    "de": "Letzte Daten",
+    "fr": "Dernières données",
+    "es": "Últimos datos"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/clock.svg"
+}

@@ -1,0 +1,29 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Driving",
+    "nl": "Rijdt",
+    "de": "Fährt",
+    "fr": "En route",
+    "es": "En marcha"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/car.svg",
+  "insightsTitleTrue": {
+    "en": "Driving",
+    "nl": "Rijdt",
+    "de": "Fährt",
+    "fr": "En route",
+    "es": "En marcha"
+  },
+  "insightsTitleFalse": {
+    "en": "Parked",
+    "nl": "Geparkeerd",
+    "de": "Geparkt",
+    "fr": "Garée",
+    "es": "Aparcado"
+  }
+}

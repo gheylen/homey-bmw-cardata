@@ -1,0 +1,3 @@
+Sachez depuis chez vous si votre BMW ou MINI est verrouillée, a assez d'autonomie et a besoin d'un entretien. L'app lit les données de votre voiture via BMW CarData, le service de BMW pour les propriétaires, et ne la commande jamais.
+
+Il vous faut un ID client CarData gratuit, que vous créez dans votre compte BMW ou MINI ; l'app vous montre comment. Vous devez être l'utilisateur principal de la voiture, avec un contrat ConnectedDrive actif en Europe. Les voitures électriques et les hybrides rechargeables n'ont pas encore été testées. Cette app est indépendante ; elle n'est ni créée ni approuvée par BMW.

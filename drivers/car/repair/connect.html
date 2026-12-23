@@ -1,0 +1,189 @@
+<style>
+  .cd { font-size: 15px; line-height: 1.45; }
+  .cd [hidden] { display: none !important; }
+  .cd p { margin: 0 0 16px; }
+  .cd .soft { opacity: .7; }
+  .cd ol { list-style: none; margin: 0 0 20px; padding: 0; counter-reset: step; }
+  .cd li { position: relative; min-height: 26px; margin: 0 0 12px; padding: 2px 0 0 38px; counter-increment: step; }
+  .cd li::before {
+    content: counter(step); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border: 1px solid; border-radius: 50%;
+    font-size: 13px; line-height: 24px; text-align: center; opacity: .7;
+  }
+  .cd .action { box-sizing: border-box; width: 100%; margin: 0 0 12px; color: #fff !important; -webkit-text-fill-color: #fff; text-align: center; text-decoration: none; }
+  .cd .action[disabled] { opacity: .45; }
+  .cd .plain { display: block; width: 100%; padding: 10px; border: 0; background: none; color: inherit; font: inherit; opacity: .7; cursor: pointer; }
+  .cd .problem { margin: 8px 0 0; padding-left: 10px; border-left: 3px solid #d9363e; }
+  .cd .code { margin: 8px 0 20px; font-size: 30px; font-weight: 700; letter-spacing: 3px; text-align: center; user-select: all; -webkit-user-select: all; }
+  .cd .waiting { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 8px 0; }
+  .cd .spinner { flex: none; width: 16px; height: 16px; border: 2px solid; border-right-color: transparent; border-radius: 50%; animation: cd-turn 1s linear infinite; }
+  @keyframes cd-turn { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .cd .spinner { animation-duration: 4s; } }
+</style>
+
+<div class="cd">
+  <section id="known" hidden>
+    <p data-i18n="connect.known"></p>
+    <button id="use" type="button" class="homey-button-primary-full action" data-i18n="connect.show_cars"></button>
+    <button id="other" type="button" class="plain" data-i18n="connect.other_account"></button>
+  </section>
+
+  <form id="setup" novalidate hidden>
+    <p id="intro"></p>
+    <ol id="steps">
+      <li data-i18n="connect.step1"></li>
+      <li data-i18n="connect.step2"></li>
+      <li data-i18n="connect.step3"></li>
+    </ol>
+    <div id="field" class="homey-form-group">
+      <label class="homey-form-label" for="client" data-i18n="connect.client_id"></label>
+      <input class="homey-form-input" id="client" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+        placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" aria-describedby="problem">
+      <p id="problem" class="problem" role="alert" hidden></p>
+    </div>
+    <button id="go" type="submit" class="homey-button-primary-full action" data-i18n="connect.go"></button>
+    <button id="change" type="button" class="plain" data-i18n="connect.change_id" hidden></button>
+  </form>
+
+  <section id="confirm" hidden>
+    <p data-i18n="connect.confirm"></p>
+    <p id="code" class="code"></p>
+    <a id="open" class="homey-button-primary-full action" target="_blank" rel="noopener" data-i18n="connect.open"></a>
+    <p class="waiting soft"><span class="spinner" aria-hidden="true"></span><span role="status" data-i18n="connect.waiting"></span><span id="left" aria-hidden="true"></span></p>
+    <button id="again" type="button" class="plain" data-i18n="connect.again"></button>
+  </section>
+</div>
+
+<script type="application/javascript">
+  (function () {
+    var CLIENT_ID = /[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/i;
+    var byId = function (id) { return document.getElementById(id); };
+    var timer = null;
+    var endsAt = 0;
+    var finished = false;
+
+    function show(name) {
+      ['known', 'setup', 'confirm'].forEach(function (id) { byId(id).hidden = id !== name; });
+      if (name !== 'confirm') clearInterval(timer);
+    }
+    // signing in again needs no client ID: the app has it
+    function steps(on) {
+      byId('steps').hidden = !on;
+      byId('field').hidden = !on;
+      byId('change').hidden = on;
+    }
+    function problem(text) {
+      // whoever is stuck needs the steps, also when signing in again
+      if (text) steps(true);
+      byId('problem').textContent = text || '';
+      byId('problem').hidden = !text;
+      byId('client').setAttribute('aria-invalid', text ? 'true' : 'false');
+    }
+    function busy(on) {
+      byId('go').disabled = on;
+      if (on) Homey.showLoadingOverlay(); else Homey.hideLoadingOverlay();
+    }
+    function next() {
+      clearInterval(timer);
+      // two answers may overlap, such as after coming back from BMW's page
+      if (finished) return;
+      finished = true;
+      Homey.done();
+    }
+    function countdown() {
+      var seconds = Math.max(0, Math.round((endsAt - Date.now()) / 1000));
+      byId('left').textContent = Math.floor(seconds / 60) + ':' + ('0' + (seconds % 60)).slice(-2);
+      // some time past the end, for the answer to a confirmation in the last seconds
+      if (Date.now() > endsAt + 20000) check(true);
+    }
+    function expired() {
+      if (byId('confirm').hidden) return;
+      Homey.emit('cancel', {}).catch(function () {});
+      show('setup');
+      problem(Homey.__('errors.code_expired'));
+      byId('go').focus();
+    }
+    // Asked for, not awaited as an event: a phone that was away at BMW's page misses events.
+    function check(ended) {
+      Homey.emit('progress', {}).then(function (progress) {
+        if (byId('confirm').hidden) return;
+        if (progress.state === 'done') next();
+        // idle: the app restarted and forgot the code
+        if (progress.state === 'idle' || (ended && progress.state === 'waiting')) expired();
+        if (progress.state === 'failed') {
+          show('setup');
+          problem(progress.message);
+          byId('client').focus();
+        }
+      }).catch(function () { if (ended) expired(); });
+    }
+
+    function confirm(start) {
+      byId('code').textContent = start.userCode;
+      byId('open').href = start.url;
+      endsAt = Date.now() + start.expiresIn;
+      show('confirm');
+      byId('open').focus();
+      countdown();
+      clearInterval(timer);
+      var ticks = 0;
+      timer = setInterval(function () {
+        countdown();
+        ticks += 1;
+        if (ticks % 2 === 0) check();
+      }, 1000);
+    }
+
+    byId('client').addEventListener('input', function () { problem(''); });
+    byId('setup').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var found = CLIENT_ID.exec(byId('client').value);
+      if (!found) {
+        problem(Homey.__('connect.not_an_id'));
+        return;
+      }
+      byId('client').value = found[0];
+      problem('');
+      busy(true);
+      Homey.emit('sign_in', { clientId: found[0] }).then(function (start) {
+        busy(false);
+        confirm(start);
+      }).catch(function (err) {
+        busy(false);
+        problem(err.message || String(err));
+      });
+    });
+    byId('again').addEventListener('click', function () {
+      Homey.emit('cancel', {}).catch(function () {});
+      show('setup');
+      byId('go').focus();
+    });
+    byId('change').addEventListener('click', function () {
+      steps(true);
+      byId('client').focus();
+    });
+    byId('other').addEventListener('click', function () {
+      byId('client').value = '';
+      show('setup');
+      byId('client').focus();
+    });
+    byId('use').addEventListener('click', function () {
+      Homey.emit('use_known', {}).then(next).catch(function (err) {
+        show('setup');
+        problem(err.message || String(err));
+      });
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && !byId('confirm').hidden) check();
+    });
+
+    Homey.emit('status', {}).catch(function () { return {}; }).then(function (status) {
+      Homey.setTitle(Homey.__(status.repair ? 'connect.title_again' : 'connect.title'));
+      byId('intro').textContent = Homey.__(status.repair && status.clientId ? 'connect.intro_again' : 'connect.intro');
+      steps(!(status.repair && status.clientId));
+      byId('client').value = status.clientId || '';
+      // opened again while BMW still waits for the code
+      if (status.waiting) confirm(status.waiting);
+      else show(status.signedIn && !status.repair ? 'known' : 'setup');
+    });
+  }());
+</script>

@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "12 V battery voltage",
+    "nl": "Spanning 12V-accu",
+    "de": "Spannung der 12-V-Batterie",
+    "fr": "Tension de la batterie 12 V",
+    "es": "Tensión de la batería de 12 V"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/battery.svg",
+  "units": {
+    "en": "V",
+    "nl": "V",
+    "de": "V",
+    "fr": "V",
+    "es": "V"
+  },
+  "decimals": 2
+}

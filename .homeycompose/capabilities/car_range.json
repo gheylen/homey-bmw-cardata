@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Range",
+    "nl": "Bereik",
+    "de": "Reichweite",
+    "fr": "Autonomie",
+    "es": "Autonomía"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/range.svg",
+  "units": {
+    "en": "km",
+    "nl": "km",
+    "de": "km",
+    "fr": "km",
+    "es": "km"
+  },
+  "decimals": 0
+}

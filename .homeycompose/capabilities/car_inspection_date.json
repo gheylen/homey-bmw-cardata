@@ -1,0 +1,14 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Vehicle inspection due",
+    "nl": "Keuring vóór",
+    "de": "Hauptuntersuchung fällig",
+    "fr": "Contrôle technique avant",
+    "es": "Próxima inspección técnica"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/calendar.svg"
+}

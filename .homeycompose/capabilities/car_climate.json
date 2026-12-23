@@ -1,0 +1,29 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Preconditioning on",
+    "nl": "Voorklimatisering aan",
+    "de": "Vorklimatisierung an",
+    "fr": "Préclimatisation active",
+    "es": "Preclimatización activa"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/fan.svg",
+  "insightsTitleTrue": {
+    "en": "On",
+    "nl": "Aan",
+    "de": "An",
+    "fr": "Activée",
+    "es": "Activa"
+  },
+  "insightsTitleFalse": {
+    "en": "Off",
+    "nl": "Uit",
+    "de": "Aus",
+    "fr": "Désactivée",
+    "es": "Inactiva"
+  }
+}

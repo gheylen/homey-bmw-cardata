@@ -1,0 +1,14 @@
+docs/
+.editorconfig
+.githooks/
+.gitleaks.toml
+package-lock.json
+README.md
+scripts/
+test/
+tsconfig.json
+AGENTS.md
+.github/
+SECURITY.md
+CONTRIBUTING.md
+CHANGELOG.md

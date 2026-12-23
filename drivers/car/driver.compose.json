@@ -1,0 +1,88 @@
+{
+  "name": {
+    "en": "BMW or MINI",
+    "nl": "BMW of MINI",
+    "de": "BMW oder MINI",
+    "fr": "BMW ou MINI",
+    "es": "BMW o MINI"
+  },
+  "class": "car",
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "cloud"
+  ],
+  "capabilities": [
+    "car_odometer",
+    "car_data_time"
+  ],
+  "capabilitiesOptions": {
+    "car_tyre_pressure.front_left": {
+      "title": {
+        "en": "Tyre front left",
+        "nl": "Band linksvoor",
+        "de": "Reifen vorne links",
+        "fr": "Pneu avant gauche",
+        "es": "Neumático delantero izquierdo"
+      }
+    },
+    "car_tyre_pressure.front_right": {
+      "title": {
+        "en": "Tyre front right",
+        "nl": "Band rechtsvoor",
+        "de": "Reifen vorne rechts",
+        "fr": "Pneu avant droit",
+        "es": "Neumático delantero derecho"
+      }
+    },
+    "car_tyre_pressure.rear_left": {
+      "title": {
+        "en": "Tyre rear left",
+        "nl": "Band linksachter",
+        "de": "Reifen hinten links",
+        "fr": "Pneu arrière gauche",
+        "es": "Neumático trasero izquierdo"
+      }
+    },
+    "car_tyre_pressure.rear_right": {
+      "title": {
+        "en": "Tyre rear right",
+        "nl": "Band rechtsachter",
+        "de": "Reifen hinten rechts",
+        "fr": "Pneu arrière droit",
+        "es": "Neumático trasero derecho"
+      }
+    }
+  },
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "connect"
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "options": {
+        "singular": false
+      },
+      "navigation": {
+        "prev": "connect",
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "repair": [
+    {
+      "id": "connect"
+    }
+  ]
+}

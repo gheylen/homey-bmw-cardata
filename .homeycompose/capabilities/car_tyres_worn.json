@@ -1,0 +1,29 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Tyres need attention",
+    "nl": "Banden vragen aandacht",
+    "de": "Reifen prüfen",
+    "fr": "Pneus à contrôler",
+    "es": "Revisar los neumáticos"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/tyre.svg",
+  "insightsTitleTrue": {
+    "en": "Need attention",
+    "nl": "Vragen aandacht",
+    "de": "Prüfen",
+    "fr": "À contrôler",
+    "es": "Revisar"
+  },
+  "insightsTitleFalse": {
+    "en": "Fine",
+    "nl": "In orde",
+    "de": "In Ordnung",
+    "fr": "En bon état",
+    "es": "Correcto"
+  }
+}

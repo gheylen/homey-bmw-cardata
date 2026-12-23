@@ -1,0 +1,29 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Boot open",
+    "nl": "Kofferbak open",
+    "de": "Kofferraum offen",
+    "fr": "Coffre ouvert",
+    "es": "Maletero abierto"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/boot.svg",
+  "insightsTitleTrue": {
+    "en": "Open",
+    "nl": "Open",
+    "de": "Offen",
+    "fr": "Ouvert",
+    "es": "Abierto"
+  },
+  "insightsTitleFalse": {
+    "en": "Closed",
+    "nl": "Gesloten",
+    "de": "Geschlossen",
+    "fr": "Fermé",
+    "es": "Cerrado"
+  }
+}

@@ -1,0 +1,155 @@
+[
+  {
+    "type": "group",
+    "label": {
+      "en": "Data",
+      "nl": "Gegevens",
+      "de": "Daten",
+      "fr": "Données",
+      "es": "Datos"
+    },
+    "children": [
+      {
+        "id": "live",
+        "type": "checkbox",
+        "value": true,
+        "label": {
+          "en": "Live updates",
+          "nl": "Live-updates",
+          "de": "Live-Aktualisierung",
+          "fr": "Mises à jour en direct",
+          "es": "Actualizaciones en directo"
+        },
+        "hint": {
+          "en": "Receives changes as the car sends them. In your BMW account, CarData Stream must be on and the data selected under Configure data stream. BMW allows one live connection per account. Do not use another CarData app on the same account.",
+          "nl": "Ontvangt wijzigingen zodra de auto ze stuurt. In je BMW-account moet CarData-stream aanstaan en moeten de gegevens gekozen zijn bij Gegevensstream configureren. BMW staat één liveverbinding per account toe. Gebruik geen andere CarData-app met hetzelfde account.",
+          "de": "Empfängt Änderungen, sobald das Auto sie sendet. In deinem BMW-Konto muss CarData Stream eingeschaltet sein und die Daten müssen unter „Datenstream konfigurieren“ ausgewählt sein. BMW erlaubt eine Live-Verbindung pro Konto. Verwende keine andere CarData-App mit demselben Konto.",
+          "fr": "Reçoit les changements dès que la voiture les envoie. Dans votre compte BMW, CarData Stream doit être activé et les données sélectionnées sous « Configurer le flux de données ». BMW autorise une connexion en direct par compte. N'utilisez pas d'autre app CarData avec le même compte.",
+          "es": "Recibe los cambios en cuanto el coche los envía. En tu cuenta de BMW, «Transmisión de CarData» debe estar activada y los datos seleccionados en «Configurar el flujo de datos». BMW permite una conexión en directo por cuenta. No uses otra app de CarData con la misma cuenta."
+        }
+      },
+      {
+        "id": "silent_hours",
+        "type": "number",
+        "value": 72,
+        "min": 0,
+        "max": 1000,
+        "units": {
+          "en": "hours",
+          "nl": "uur",
+          "de": "Stunden",
+          "fr": "heures",
+          "es": "horas"
+        },
+        "label": {
+          "en": "Report missing data after",
+          "nl": "Meld ontbrekende gegevens na",
+          "de": "Fehlende Daten melden nach",
+          "fr": "Signaler l'absence de données après",
+          "es": "Avisar de la falta de datos tras"
+        },
+        "hint": {
+          "en": "Starts the Flow card \"The car stopped sending data\". 0 turns it off.",
+          "nl": "Start de Flow-kaart \"De auto stuurt geen gegevens meer\". Met 0 staat dit uit.",
+          "de": "Startet die Flow-Karte „Das Auto sendet keine Daten mehr“. 0 schaltet dies aus.",
+          "fr": "Déclenche la carte Flow « La voiture n'envoie plus de données ». 0 la désactive.",
+          "es": "Activa la tarjeta de Flow «El coche ha dejado de enviar datos». Con 0 se desactiva."
+        }
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Location",
+      "nl": "Locatie",
+      "de": "Standort",
+      "fr": "Position",
+      "es": "Ubicación"
+    },
+    "children": [
+      {
+        "id": "location",
+        "type": "checkbox",
+        "value": false,
+        "label": {
+          "en": "Use the car's location",
+          "nl": "Gebruik de locatie van de auto",
+          "de": "Standort des Autos verwenden",
+          "fr": "Utiliser la position de la voiture",
+          "es": "Usar la ubicación del coche"
+        },
+        "hint": {
+          "en": "Shows how far the car is from home. The position itself is not saved or shown.",
+          "nl": "Toont hoe ver de auto van huis is. De positie zelf wordt niet bewaard of getoond.",
+          "de": "Zeigt, wie weit das Auto von zu Hause entfernt ist. Die Position selbst wird weder gespeichert noch angezeigt.",
+          "fr": "Indique à quelle distance de la maison se trouve la voiture. La position elle-même n'est ni enregistrée ni affichée.",
+          "es": "Muestra a qué distancia de casa está el coche. La posición en sí no se guarda ni se muestra."
+        }
+      },
+      {
+        "id": "home_radius",
+        "type": "number",
+        "value": 150,
+        "min": 50,
+        "max": 5000,
+        "units": "m",
+        "label": {
+          "en": "Counts as home within",
+          "nl": "Telt als thuis binnen",
+          "de": "Gilt als zu Hause innerhalb von",
+          "fr": "Considérée à la maison dans un rayon de",
+          "es": "Cuenta como en casa a menos de"
+        }
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Car",
+      "nl": "Auto",
+      "de": "Auto",
+      "fr": "Voiture",
+      "es": "Coche"
+    },
+    "children": [
+      {
+        "id": "model",
+        "type": "label",
+        "label": {
+          "en": "Model",
+          "nl": "Model",
+          "de": "Modell",
+          "fr": "Modèle",
+          "es": "Modelo"
+        },
+        "value": "-"
+      },
+      {
+        "id": "drivetrain",
+        "type": "label",
+        "label": {
+          "en": "Drivetrain",
+          "nl": "Aandrijving",
+          "de": "Antrieb",
+          "fr": "Motorisation",
+          "es": "Propulsión"
+        },
+        "value": "-"
+      },
+      {
+        "id": "built",
+        "type": "label",
+        "label": {
+          "en": "Built",
+          "nl": "Bouwdatum",
+          "de": "Baudatum",
+          "fr": "Date de construction",
+          "es": "Fecha de fabricación"
+        },
+        "value": "-"
+      }
+    ]
+  }
+]

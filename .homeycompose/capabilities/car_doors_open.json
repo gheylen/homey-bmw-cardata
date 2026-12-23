@@ -1,0 +1,29 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Door open",
+    "nl": "Portier open",
+    "de": "Tür offen",
+    "fr": "Porte ouverte",
+    "es": "Puerta abierta"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/door.svg",
+  "insightsTitleTrue": {
+    "en": "Open",
+    "nl": "Open",
+    "de": "Offen",
+    "fr": "Ouverte",
+    "es": "Abierta"
+  },
+  "insightsTitleFalse": {
+    "en": "Closed",
+    "nl": "Gesloten",
+    "de": "Geschlossen",
+    "fr": "Fermée",
+    "es": "Cerrada"
+  }
+}

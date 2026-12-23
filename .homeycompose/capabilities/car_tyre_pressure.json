@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Tyre pressure",
+    "nl": "Bandenspanning",
+    "de": "Reifendruck",
+    "fr": "Pression des pneus",
+    "es": "Presión de los neumáticos"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/tyre.svg",
+  "units": {
+    "en": "bar",
+    "nl": "bar",
+    "de": "bar",
+    "fr": "bar",
+    "es": "bar"
+  },
+  "decimals": 2
+}

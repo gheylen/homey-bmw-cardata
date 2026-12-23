@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Distance from home",
+    "nl": "Afstand tot thuis",
+    "de": "Entfernung von zu Hause",
+    "fr": "Distance jusqu'à la maison",
+    "es": "Distancia a casa"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/home.svg",
+  "units": {
+    "en": "km",
+    "nl": "km",
+    "de": "km",
+    "fr": "km",
+    "es": "km"
+  },
+  "decimals": 1
+}

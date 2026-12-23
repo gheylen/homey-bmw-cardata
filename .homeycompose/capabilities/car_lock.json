@@ -1,0 +1,56 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Lock",
+    "nl": "Vergrendeling",
+    "de": "Verriegelung",
+    "fr": "Verrouillage",
+    "es": "Bloqueo"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/lock.svg",
+  "values": [
+    {
+      "id": "secured",
+      "title": {
+        "en": "Locked and secured",
+        "nl": "Vergrendeld en beveiligd",
+        "de": "Verriegelt und gesichert",
+        "fr": "Verrouillée et sécurisée",
+        "es": "Bloqueado y asegurado"
+      }
+    },
+    {
+      "id": "locked",
+      "title": {
+        "en": "Locked",
+        "nl": "Vergrendeld",
+        "de": "Verriegelt",
+        "fr": "Verrouillée",
+        "es": "Bloqueado"
+      }
+    },
+    {
+      "id": "partly",
+      "title": {
+        "en": "Partly locked",
+        "nl": "Deels vergrendeld",
+        "de": "Teilweise verriegelt",
+        "fr": "En partie verrouillée",
+        "es": "Bloqueado en parte"
+      }
+    },
+    {
+      "id": "unlocked",
+      "title": {
+        "en": "Unlocked",
+        "nl": "Ontgrendeld",
+        "de": "Entriegelt",
+        "fr": "Déverrouillée",
+        "es": "Desbloqueado"
+      }
+    }
+  ]
+}

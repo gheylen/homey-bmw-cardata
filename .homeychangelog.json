@@ -1,0 +1,9 @@
+{
+  "1.0.0": {
+    "en": "First version: your BMW or MINI in Homey through BMW CarData, read-only, with Flow cards and a dashboard widget.",
+    "nl": "Eerste versie: je BMW of MINI in Homey via BMW CarData, alleen-lezen, met Flow-kaarten en een dashboardwidget.",
+    "de": "Erste Version: dein BMW oder MINI in Homey über BMW CarData, nur lesend, mit Flow-Karten und einem Dashboard-Widget.",
+    "fr": "Première version : votre BMW ou MINI dans Homey via BMW CarData, en lecture seule, avec des cartes Flow et un widget de tableau de bord.",
+    "es": "Primera versión: tu BMW o MINI en Homey a través de BMW CarData, solo en lectura, con tarjetas de Flow y un widget para el panel."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Mileage",
+    "nl": "Kilometerstand",
+    "de": "Kilometerstand",
+    "fr": "Kilométrage",
+    "es": "Kilometraje"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/gauge.svg",
+  "units": {
+    "en": "km",
+    "nl": "km",
+    "de": "km",
+    "fr": "km",
+    "es": "km"
+  },
+  "decimals": 0
+}

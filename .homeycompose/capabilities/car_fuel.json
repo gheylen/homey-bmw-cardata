@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Fuel level",
+    "nl": "Brandstofniveau",
+    "de": "Kraftstoffstand",
+    "fr": "Niveau de carburant",
+    "es": "Nivel de combustible"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/fuel.svg",
+  "units": {
+    "en": "%",
+    "nl": "%",
+    "de": "%",
+    "fr": "%",
+    "es": "%"
+  },
+  "decimals": 0
+}

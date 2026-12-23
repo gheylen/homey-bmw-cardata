@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Battery health",
+    "nl": "Conditie batterij",
+    "de": "Batteriezustand",
+    "fr": "État de santé de la batterie",
+    "es": "Estado de salud de la batería"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/battery.svg",
+  "units": {
+    "en": "%",
+    "nl": "%",
+    "de": "%",
+    "fr": "%",
+    "es": "%"
+  },
+  "decimals": 0
+}

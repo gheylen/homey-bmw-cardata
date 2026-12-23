@@ -1,0 +1,29 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "12 V battery needs attention",
+    "nl": "12V-accu vraagt aandacht",
+    "de": "12-V-Batterie prüfen",
+    "fr": "Batterie 12 V à contrôler",
+    "es": "Revisar la batería de 12 V"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/battery.svg",
+  "insightsTitleTrue": {
+    "en": "Needs attention",
+    "nl": "Vraagt aandacht",
+    "de": "Prüfen",
+    "fr": "À contrôler",
+    "es": "Revisar"
+  },
+  "insightsTitleFalse": {
+    "en": "Fine",
+    "nl": "In orde",
+    "de": "In Ordnung",
+    "fr": "En bon état",
+    "es": "Correcto"
+  }
+}

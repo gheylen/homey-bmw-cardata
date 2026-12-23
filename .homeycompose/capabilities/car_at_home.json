@@ -1,0 +1,29 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "At home",
+    "nl": "Thuis",
+    "de": "Zu Hause",
+    "fr": "À la maison",
+    "es": "En casa"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/home.svg",
+  "insightsTitleTrue": {
+    "en": "Home",
+    "nl": "Thuis",
+    "de": "Zu Hause",
+    "fr": "À la maison",
+    "es": "En casa"
+  },
+  "insightsTitleFalse": {
+    "en": "Away",
+    "nl": "Weg",
+    "de": "Unterwegs",
+    "fr": "Absente",
+    "es": "Fuera"
+  }
+}

@@ -1,0 +1,3143 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "com.glennheylen.bmwcardata",
+  "version": "1.0.0",
+  "compatibility": ">=12.9.0",
+  "sdk": 3,
+  "runtime": "nodejs",
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "CarData for BMW/MINI",
+    "nl": "CarData voor BMW/MINI",
+    "de": "CarData für BMW/MINI",
+    "fr": "CarData pour BMW/MINI",
+    "es": "CarData para BMW/MINI"
+  },
+  "description": {
+    "en": "Know how your car is doing before you leave home",
+    "nl": "Weet hoe je auto erbij staat voordat je vertrekt",
+    "de": "Sieh, wie es deinem Auto geht, bevor du losfährst",
+    "fr": "Sachez dans quel état est votre voiture avant de partir",
+    "es": "Descubre cómo está tu coche antes de salir de casa"
+  },
+  "category": [
+    "tools"
+  ],
+  "tags": {
+    "en": [
+      "bmw",
+      "mini",
+      "car",
+      "cardata",
+      "fuel"
+    ],
+    "nl": [
+      "bmw",
+      "mini",
+      "auto",
+      "cardata",
+      "brandstof"
+    ],
+    "de": [
+      "bmw",
+      "mini",
+      "auto",
+      "cardata",
+      "kraftstoff"
+    ],
+    "fr": [
+      "bmw",
+      "mini",
+      "voiture",
+      "cardata",
+      "carburant"
+    ],
+    "es": [
+      "bmw",
+      "mini",
+      "coche",
+      "cardata",
+      "combustible"
+    ]
+  },
+  "permissions": [
+    "homey:manager:geolocation"
+  ],
+  "brandColor": "#1F4E8C",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "gheylen"
+  },
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    }
+  },
+  "source": "https://github.com/gheylen/homey-bmw-cardata",
+  "homepage": "https://github.com/gheylen/homey-bmw-cardata",
+  "support": "https://github.com/gheylen/homey-bmw-cardata/issues",
+  "bugs": {
+    "url": "https://github.com/gheylen/homey-bmw-cardata/issues"
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "login_expired",
+        "title": {
+          "en": "The login expired",
+          "nl": "De login is verlopen",
+          "de": "Die Anmeldung ist abgelaufen",
+          "fr": "La connexion a expiré",
+          "es": "La sesión ha caducado"
+        },
+        "hint": {
+          "en": "Starts once when BMW no longer accepts the login. Log in again: open the car, Settings, Repair.",
+          "nl": "Gaat één keer af wanneer BMW de login niet meer accepteert. Log opnieuw in: open de auto, Instellingen, Repareren.",
+          "de": "Startet einmal, wenn BMW die Anmeldung nicht mehr akzeptiert. Melde dich erneut an: Öffne das Auto, Einstellungen, Reparieren.",
+          "fr": "Se déclenche une fois quand BMW n'accepte plus la connexion. Reconnectez-vous : ouvrez la voiture, Paramètres, Réparer.",
+          "es": "Se activa una vez cuando BMW ya no acepta la sesión. Inicia sesión de nuevo: abre el coche, Ajustes, Reparar."
+        }
+      },
+      {
+        "id": "car_odometer_changed",
+        "title": {
+          "en": "The mileage changed",
+          "nl": "De kilometerstand veranderde",
+          "de": "Der Kilometerstand hat sich geändert",
+          "fr": "Le kilométrage a changé",
+          "es": "El kilometraje ha cambiado"
+        },
+        "tokens": [
+          {
+            "name": "car_odometer",
+            "type": "number",
+            "title": {
+              "en": "Mileage",
+              "nl": "Kilometerstand",
+              "de": "Kilometerstand",
+              "fr": "Kilométrage",
+              "es": "Kilometraje"
+            },
+            "example": 42000
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car"
+          }
+        ]
+      },
+      {
+        "id": "car_range_changed",
+        "title": {
+          "en": "The range changed",
+          "nl": "Het bereik veranderde",
+          "de": "Die Reichweite hat sich geändert",
+          "fr": "L'autonomie a changé",
+          "es": "La autonomía ha cambiado"
+        },
+        "tokens": [
+          {
+            "name": "car_range",
+            "type": "number",
+            "title": {
+              "en": "Range",
+              "nl": "Bereik",
+              "de": "Reichweite",
+              "fr": "Autonomie",
+              "es": "Autonomía"
+            },
+            "example": 450
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_range"
+          }
+        ]
+      },
+      {
+        "id": "car_electric_range_changed",
+        "title": {
+          "en": "The electric range changed",
+          "nl": "Het elektrische bereik veranderde",
+          "de": "Die elektrische Reichweite hat sich geändert",
+          "fr": "L'autonomie électrique a changé",
+          "es": "La autonomía eléctrica ha cambiado"
+        },
+        "tokens": [
+          {
+            "name": "car_electric_range",
+            "type": "number",
+            "title": {
+              "en": "Electric range",
+              "nl": "Elektrisch bereik",
+              "de": "Elektrische Reichweite",
+              "fr": "Autonomie électrique",
+              "es": "Autonomía eléctrica"
+            },
+            "example": 300
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_electric_range"
+          }
+        ]
+      },
+      {
+        "id": "car_fuel_changed",
+        "title": {
+          "en": "The fuel level changed",
+          "nl": "Het brandstofniveau veranderde",
+          "de": "Der Kraftstoffstand hat sich geändert",
+          "fr": "Le niveau de carburant a changé",
+          "es": "El nivel de combustible ha cambiado"
+        },
+        "tokens": [
+          {
+            "name": "car_fuel",
+            "type": "number",
+            "title": {
+              "en": "Fuel level",
+              "nl": "Brandstofniveau",
+              "de": "Kraftstoffstand",
+              "fr": "Niveau de carburant",
+              "es": "Nivel de combustible"
+            },
+            "example": 60
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_fuel"
+          }
+        ]
+      },
+      {
+        "id": "car_fuel_litres_changed",
+        "title": {
+          "en": "The fuel in the tank changed",
+          "nl": "De brandstof in de tank veranderde",
+          "de": "Der Kraftstoff im Tank hat sich geändert",
+          "fr": "La quantité de carburant dans le réservoir a changé",
+          "es": "El combustible en el depósito ha cambiado"
+        },
+        "tokens": [
+          {
+            "name": "car_fuel_litres",
+            "type": "number",
+            "title": {
+              "en": "Fuel in tank",
+              "nl": "Brandstof in tank",
+              "de": "Kraftstoff im Tank",
+              "fr": "Carburant dans le réservoir",
+              "es": "Combustible en el depósito"
+            },
+            "example": 31.5
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_fuel_litres"
+          }
+        ]
+      },
+      {
+        "id": "car_charge_power_changed",
+        "title": {
+          "en": "The charging power changed",
+          "nl": "Het laadvermogen veranderde",
+          "de": "Die Ladeleistung hat sich geändert",
+          "fr": "La puissance de charge a changé",
+          "es": "La potencia de carga ha cambiado"
+        },
+        "tokens": [
+          {
+            "name": "car_charge_power",
+            "type": "number",
+            "title": {
+              "en": "Charging power",
+              "nl": "Laadvermogen",
+              "de": "Ladeleistung",
+              "fr": "Puissance de charge",
+              "es": "Potencia de carga"
+            },
+            "example": 11
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_charge_power"
+          }
+        ]
+      },
+      {
+        "id": "car_charge_minutes_changed",
+        "title": {
+          "en": "The charging time left changed",
+          "nl": "De resterende laadtijd veranderde",
+          "de": "Die restliche Ladezeit hat sich geändert",
+          "fr": "Le temps de charge restant a changé",
+          "es": "El tiempo de carga restante ha cambiado"
+        },
+        "tokens": [
+          {
+            "name": "car_charge_minutes",
+            "type": "number",
+            "title": {
+              "en": "Charging time left",
+              "nl": "Resterende laadtijd",
+              "de": "Restliche Ladezeit",
+              "fr": "Temps de charge restant",
+              "es": "Tiempo de carga restante"
+            },
+            "example": 90
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_charge_minutes"
+          }
+        ]
+      },
+      {
+        "id": "car_charge_target_changed",
+        "title": {
+          "en": "The charge limit changed",
+          "nl": "De laadlimiet veranderde",
+          "de": "Das Ladelimit hat sich geändert",
+          "fr": "La limite de charge a changé",
+          "es": "El límite de carga ha cambiado"
+        },
+        "tokens": [
+          {
+            "name": "car_charge_target",
+            "type": "number",
+            "title": {
+              "en": "Charge limit",
+              "nl": "Laadlimiet",
+              "de": "Ladelimit",
+              "fr": "Limite de charge",
+              "es": "Límite de carga"
+            },
+            "example": 80
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_charge_target"
+          }
+        ]
+      },
+      {
+        "id": "car_battery_health_changed",
+        "title": {
+          "en": "The battery health changed",
+          "nl": "De conditie van de batterij veranderde",
+          "de": "Der Batteriezustand hat sich geändert",
+          "fr": "L'état de santé de la batterie a changé",
+          "es": "El estado de salud de la batería ha cambiado"
+        },
+        "tokens": [
+          {
+            "name": "car_battery_health",
+            "type": "number",
+            "title": {
+              "en": "Battery health",
+              "nl": "Conditie batterij",
+              "de": "Batteriezustand",
+              "fr": "État de santé de la batterie",
+              "es": "Estado de salud de la batería"
+            },
+            "example": 95
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_battery_health"
+          }
+        ]
+      },
+      {
+        "id": "car_aux_voltage_changed",
+        "title": {
+          "en": "The 12 V battery voltage changed",
+          "nl": "De spanning van de 12V-accu veranderde",
+          "de": "Die Spannung der 12-V-Batterie hat sich geändert",
+          "fr": "La tension de la batterie 12 V a changé",
+          "es": "La tensión de la batería de 12 V ha cambiado"
+        },
+        "tokens": [
+          {
+            "name": "car_aux_voltage",
+            "type": "number",
+            "title": {
+              "en": "12 V battery voltage",
+              "nl": "Spanning 12V-accu",
+              "de": "Spannung der 12-V-Batterie",
+              "fr": "Tension de la batterie 12 V",
+              "es": "Tensión de la batería de 12 V"
+            },
+            "example": 12.6
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_aux_voltage"
+          }
+        ]
+      },
+      {
+        "id": "car_aux_charge_changed",
+        "title": {
+          "en": "The 12 V battery level changed",
+          "nl": "Het niveau van de 12V-accu veranderde",
+          "de": "Der Ladestand der 12-V-Batterie hat sich geändert",
+          "fr": "Le niveau de la batterie 12 V a changé",
+          "es": "El nivel de la batería de 12 V ha cambiado"
+        },
+        "tokens": [
+          {
+            "name": "car_aux_charge",
+            "type": "number",
+            "title": {
+              "en": "12 V battery level",
+              "nl": "Niveau 12V-accu",
+              "de": "Ladestand der 12-V-Batterie",
+              "fr": "Niveau de la batterie 12 V",
+              "es": "Nivel de la batería de 12 V"
+            },
+            "example": 75
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_aux_charge"
+          }
+        ]
+      },
+      {
+        "id": "car_service_distance_changed",
+        "title": {
+          "en": "The distance to service changed",
+          "nl": "De afstand tot het onderhoud veranderde",
+          "de": "Die Strecke bis zum Service hat sich geändert",
+          "fr": "La distance avant l'entretien a changé",
+          "es": "La distancia hasta el mantenimiento ha cambiado"
+        },
+        "tokens": [
+          {
+            "name": "car_service_distance",
+            "type": "number",
+            "title": {
+              "en": "Distance to service",
+              "nl": "Afstand tot onderhoud",
+              "de": "Strecke bis zum Service",
+              "fr": "Distance avant l'entretien",
+              "es": "Distancia hasta el mantenimiento"
+            },
+            "example": 8000
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_service_distance"
+          }
+        ]
+      },
+      {
+        "id": "car_tyre_distance_changed",
+        "title": {
+          "en": "The distance to new tyres changed",
+          "nl": "De afstand tot nieuwe banden veranderde",
+          "de": "Die Strecke bis zu neuen Reifen hat sich geändert",
+          "fr": "La distance avant le remplacement des pneus a changé",
+          "es": "La distancia hasta el cambio de neumáticos ha cambiado"
+        },
+        "tokens": [
+          {
+            "name": "car_tyre_distance",
+            "type": "number",
+            "title": {
+              "en": "Distance to new tyres",
+              "nl": "Afstand tot nieuwe banden",
+              "de": "Strecke bis zu neuen Reifen",
+              "fr": "Distance avant remplacement des pneus",
+              "es": "Distancia hasta el cambio de neumáticos"
+            },
+            "example": 30000
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_tyre_distance"
+          }
+        ]
+      },
+      {
+        "id": "car_charge_energy_changed",
+        "title": {
+          "en": "The energy of the last charge changed",
+          "nl": "De energie van de laatste laadbeurt veranderde",
+          "de": "Die Energie des letzten Ladevorgangs hat sich geändert",
+          "fr": "L'énergie de la dernière charge a changé",
+          "es": "La energía de la última carga ha cambiado"
+        },
+        "tokens": [
+          {
+            "name": "car_charge_energy",
+            "type": "number",
+            "title": {
+              "en": "Energy of last charge",
+              "nl": "Energie laatste laadbeurt",
+              "de": "Energie des letzten Ladevorgangs",
+              "fr": "Énergie de la dernière charge",
+              "es": "Energía de la última carga"
+            },
+            "example": 42.5
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_charge_energy"
+          }
+        ]
+      },
+      {
+        "id": "car_distance_home_changed",
+        "title": {
+          "en": "The distance from home changed",
+          "nl": "De afstand tot thuis veranderde",
+          "de": "Die Entfernung von zu Hause hat sich geändert",
+          "fr": "La distance jusqu'à la maison a changé",
+          "es": "La distancia a casa ha cambiado"
+        },
+        "tokens": [
+          {
+            "name": "car_distance_home",
+            "type": "number",
+            "title": {
+              "en": "Distance from home",
+              "nl": "Afstand tot thuis",
+              "de": "Entfernung von zu Hause",
+              "fr": "Distance jusqu'à la maison",
+              "es": "Distancia a casa"
+            },
+            "example": 12.3
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_distance_home"
+          }
+        ]
+      },
+      {
+        "id": "door_opened",
+        "title": {
+          "en": "A door was opened",
+          "nl": "Een portier is geopend",
+          "de": "Eine Tür wurde geöffnet",
+          "fr": "Une porte a été ouverte",
+          "es": "Se ha abierto una puerta"
+        },
+        "tokens": [
+          {
+            "name": "part",
+            "type": "string",
+            "title": {
+              "en": "Open doors",
+              "nl": "Open portieren",
+              "de": "Offene Türen",
+              "fr": "Portes ouvertes",
+              "es": "Puertas abiertas"
+            },
+            "example": {
+              "en": "driver's door",
+              "nl": "bestuurdersportier",
+              "de": "Fahrertür",
+              "fr": "porte conducteur",
+              "es": "puerta del conductor"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_doors_open"
+          }
+        ]
+      },
+      {
+        "id": "doors_closed",
+        "title": {
+          "en": "All doors were closed",
+          "nl": "Alle portieren zijn gesloten",
+          "de": "Alle Türen wurden geschlossen",
+          "fr": "Toutes les portes ont été fermées",
+          "es": "Se han cerrado todas las puertas"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_doors_open"
+          }
+        ]
+      },
+      {
+        "id": "window_opened",
+        "title": {
+          "en": "A window was opened",
+          "nl": "Een raam is geopend",
+          "de": "Ein Fenster wurde geöffnet",
+          "fr": "Une vitre a été ouverte",
+          "es": "Se ha abierto una ventanilla"
+        },
+        "tokens": [
+          {
+            "name": "part",
+            "type": "string",
+            "title": {
+              "en": "Open windows",
+              "nl": "Open ramen",
+              "de": "Offene Fenster",
+              "fr": "Vitres ouvertes",
+              "es": "Ventanillas abiertas"
+            },
+            "example": {
+              "en": "driver's window",
+              "nl": "bestuurdersraam",
+              "de": "Fahrerfenster",
+              "fr": "vitre conducteur",
+              "es": "ventanilla del conductor"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_windows_open"
+          }
+        ]
+      },
+      {
+        "id": "windows_closed",
+        "title": {
+          "en": "All windows were closed",
+          "nl": "Alle ramen zijn gesloten",
+          "de": "Alle Fenster wurden geschlossen",
+          "fr": "Toutes les vitres ont été fermées",
+          "es": "Se han cerrado todas las ventanillas"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_windows_open"
+          }
+        ]
+      },
+      {
+        "id": "boot_opened",
+        "title": {
+          "en": "The boot was opened",
+          "nl": "De kofferbak is geopend",
+          "de": "Der Kofferraum wurde geöffnet",
+          "fr": "Le coffre a été ouvert",
+          "es": "Se ha abierto el maletero"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_trunk_open"
+          }
+        ]
+      },
+      {
+        "id": "boot_closed",
+        "title": {
+          "en": "The boot was closed",
+          "nl": "De kofferbak is gesloten",
+          "de": "Der Kofferraum wurde geschlossen",
+          "fr": "Le coffre a été fermé",
+          "es": "Se ha cerrado el maletero"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_trunk_open"
+          }
+        ]
+      },
+      {
+        "id": "bonnet_opened",
+        "title": {
+          "en": "The bonnet was opened",
+          "nl": "De motorkap is geopend",
+          "de": "Die Motorhaube wurde geöffnet",
+          "fr": "Le capot a été ouvert",
+          "es": "Se ha abierto el capó"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_hood_open"
+          }
+        ]
+      },
+      {
+        "id": "bonnet_closed",
+        "title": {
+          "en": "The bonnet was closed",
+          "nl": "De motorkap is gesloten",
+          "de": "Die Motorhaube wurde geschlossen",
+          "fr": "Le capot a été fermé",
+          "es": "Se ha cerrado el capó"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_hood_open"
+          }
+        ]
+      },
+      {
+        "id": "roof_opened",
+        "title": {
+          "en": "The roof was opened",
+          "nl": "Het dak is geopend",
+          "de": "Das Dach wurde geöffnet",
+          "fr": "Le toit a été ouvert",
+          "es": "Se ha abierto el techo"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_roof_open"
+          }
+        ]
+      },
+      {
+        "id": "roof_closed",
+        "title": {
+          "en": "The roof was closed",
+          "nl": "Het dak is gesloten",
+          "de": "Das Dach wurde geschlossen",
+          "fr": "Le toit a été fermé",
+          "es": "Se ha cerrado el techo"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_roof_open"
+          }
+        ]
+      },
+      {
+        "id": "driving_started",
+        "title": {
+          "en": "The car started driving",
+          "nl": "De auto is gaan rijden",
+          "de": "Das Auto ist losgefahren",
+          "fr": "La voiture a commencé à rouler",
+          "es": "El coche ha empezado a circular"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_moving"
+          }
+        ]
+      },
+      {
+        "id": "driving_stopped",
+        "title": {
+          "en": "The car stopped driving",
+          "nl": "De auto is gestopt met rijden",
+          "de": "Das Auto hat die Fahrt beendet",
+          "fr": "La voiture a cessé de rouler",
+          "es": "El coche ha dejado de circular"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_moving"
+          }
+        ]
+      },
+      {
+        "id": "climate_started",
+        "title": {
+          "en": "Preconditioning started",
+          "nl": "De voorklimatisering is gestart",
+          "de": "Die Vorklimatisierung wurde gestartet",
+          "fr": "La préclimatisation a démarré",
+          "es": "La preclimatización ha empezado"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_climate"
+          }
+        ]
+      },
+      {
+        "id": "climate_stopped",
+        "title": {
+          "en": "Preconditioning stopped",
+          "nl": "De voorklimatisering is gestopt",
+          "de": "Die Vorklimatisierung wurde beendet",
+          "fr": "La préclimatisation s'est arrêtée",
+          "es": "La preclimatización ha terminado"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_climate"
+          }
+        ]
+      },
+      {
+        "id": "alarm_started",
+        "title": {
+          "en": "The car alarm went off",
+          "nl": "Het autoalarm is afgegaan",
+          "de": "Die Alarmanlage wurde ausgelöst",
+          "fr": "L'alarme de la voiture s'est déclenchée",
+          "es": "Ha saltado la alarma del coche"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_alarm"
+          }
+        ]
+      },
+      {
+        "id": "alarm_stopped",
+        "title": {
+          "en": "The car alarm stopped",
+          "nl": "Het autoalarm is gestopt",
+          "de": "Die Alarmanlage ist verstummt",
+          "fr": "L'alarme de la voiture s'est arrêtée",
+          "es": "La alarma del coche ha dejado de sonar"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_alarm"
+          }
+        ]
+      },
+      {
+        "id": "tyres_low",
+        "title": {
+          "en": "A tyre pressure became too low",
+          "nl": "Een bandenspanning is te laag geworden",
+          "de": "Ein Reifendruck ist zu niedrig geworden",
+          "fr": "La pression d'un pneu est devenue trop basse",
+          "es": "La presión de un neumático ha bajado demasiado"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_tyres_low"
+          }
+        ]
+      },
+      {
+        "id": "tyres_normal",
+        "title": {
+          "en": "All tyre pressures are normal again",
+          "nl": "Alle bandenspanningen zijn weer normaal",
+          "de": "Alle Reifendrücke sind wieder normal",
+          "fr": "La pression de tous les pneus est redevenue normale",
+          "es": "La presión de todos los neumáticos vuelve a ser normal"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_tyres_low"
+          }
+        ]
+      },
+      {
+        "id": "tyres_worn",
+        "title": {
+          "en": "The tyres need attention",
+          "nl": "De banden vragen aandacht",
+          "de": "Die Reifen müssen geprüft werden",
+          "fr": "Les pneus sont à contrôler",
+          "es": "Hay que revisar los neumáticos"
+        },
+        "hint": {
+          "en": "Starts when BMW finds a tyre worn, damaged or too old. The app asks BMW once a week. Only for cars that recognise their tyres.",
+          "nl": "Gaat af als een band volgens BMW versleten, beschadigd of te oud is. De app vraagt dit één keer per week aan BMW. Alleen voor auto's die hun banden herkennen.",
+          "de": "Startet, wenn ein Reifen laut BMW abgefahren, beschädigt oder zu alt ist. Die App fragt BMW einmal pro Woche. Nur für Autos, die ihre Reifen erkennen.",
+          "fr": "Se déclenche quand BMW juge un pneu usé, endommagé ou trop vieux. L'app interroge BMW une fois par semaine. Uniquement pour les voitures qui reconnaissent leurs pneus.",
+          "es": "Se activa cuando BMW considera que un neumático está gastado, dañado o es demasiado viejo. La app consulta a BMW una vez por semana. Solo para coches que reconocen sus neumáticos."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_tyres_worn"
+          }
+        ]
+      },
+      {
+        "id": "tyres_fine",
+        "title": {
+          "en": "The tyres are fine again",
+          "nl": "De banden zijn weer in orde",
+          "de": "Die Reifen sind wieder in Ordnung",
+          "fr": "Les pneus sont de nouveau en bon état",
+          "es": "Los neumáticos vuelven a estar bien"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_tyres_worn"
+          }
+        ]
+      },
+      {
+        "id": "aux_attention",
+        "title": {
+          "en": "The 12 V battery needs attention",
+          "nl": "De 12V-accu vraagt aandacht",
+          "de": "Die 12-V-Batterie muss geprüft werden",
+          "fr": "La batterie 12 V est à contrôler",
+          "es": "Hay que revisar la batería de 12 V"
+        },
+        "hint": {
+          "en": "Starts when the car asks to charge or replace its 12 V battery.",
+          "nl": "Gaat af als de auto vraagt om de 12V-accu op te laden of te vervangen.",
+          "de": "Startet, wenn das Auto dazu auffordert, die 12-V-Batterie zu laden oder zu ersetzen.",
+          "fr": "Se déclenche quand la voiture demande de recharger ou de remplacer sa batterie 12 V.",
+          "es": "Se activa cuando el coche pide cargar o cambiar su batería de 12 V."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_aux_attention"
+          }
+        ]
+      },
+      {
+        "id": "aux_fine",
+        "title": {
+          "en": "The 12 V battery is fine again",
+          "nl": "De 12V-accu is weer in orde",
+          "de": "Die 12-V-Batterie ist wieder in Ordnung",
+          "fr": "La batterie 12 V est de nouveau en bon état",
+          "es": "La batería de 12 V vuelve a estar bien"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_aux_attention"
+          }
+        ]
+      },
+      {
+        "id": "service_due",
+        "title": {
+          "en": "A service item is due",
+          "nl": "Een onderhoudspunt is aan de beurt",
+          "de": "Eine Servicearbeit ist fällig",
+          "fr": "Un point d'entretien est à faire",
+          "es": "Hay un punto de mantenimiento pendiente"
+        },
+        "hint": {
+          "en": "Starts once for each item, such as engine oil or brake fluid. A distance of 0 means used up or not known.",
+          "nl": "Gaat één keer af per onderdeel, zoals motorolie of remvloeistof. Afstand 0 betekent op of niet bekend.",
+          "de": "Startet einmal pro Servicearbeit, zum Beispiel für Motoröl oder Bremsflüssigkeit. Eine Strecke von 0 bedeutet aufgebraucht oder nicht bekannt.",
+          "fr": "Se déclenche une fois par point, par exemple l'huile moteur ou le liquide de frein. Une distance de 0 signifie dépassée ou inconnue.",
+          "es": "Se activa una vez por cada punto, como el aceite del motor o el líquido de frenos. Una distancia de 0 significa agotada o desconocida."
+        },
+        "tokens": [
+          {
+            "name": "service",
+            "type": "string",
+            "title": {
+              "en": "Service item",
+              "nl": "Onderhoudspunt",
+              "de": "Servicearbeit",
+              "fr": "Point d'entretien",
+              "es": "Punto de mantenimiento"
+            },
+            "example": {
+              "en": "Engine oil",
+              "nl": "Motorolie",
+              "de": "Motoröl",
+              "fr": "Huile moteur",
+              "es": "Aceite del motor"
+            }
+          },
+          {
+            "name": "month",
+            "type": "string",
+            "title": {
+              "en": "Due month",
+              "nl": "Uiterste maand",
+              "de": "Fälligkeitsmonat",
+              "fr": "Mois d'échéance",
+              "es": "Mes de vencimiento"
+            },
+            "example": "2028-11"
+          },
+          {
+            "name": "distance",
+            "type": "number",
+            "title": {
+              "en": "Distance left",
+              "nl": "Resterende afstand",
+              "de": "Verbleibende Strecke",
+              "fr": "Distance restante",
+              "es": "Distancia restante"
+            },
+            "example": 0
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_service_next"
+          }
+        ]
+      },
+      {
+        "id": "warning_shown",
+        "title": {
+          "en": "The car shows a new warning",
+          "nl": "De auto toont een nieuwe waarschuwing",
+          "de": "Das Auto zeigt eine neue Warnung",
+          "fr": "La voiture affiche une nouvelle alerte",
+          "es": "El coche muestra un aviso nuevo"
+        },
+        "hint": {
+          "en": "Starts once for each message on the dashboard that the car passes on to BMW.",
+          "nl": "Gaat één keer af per melding op het dashboard die de auto aan BMW doorgeeft.",
+          "de": "Startet einmal pro Meldung im Cockpit, die das Auto an BMW weitergibt.",
+          "fr": "Se déclenche une fois par message du tableau de bord que la voiture transmet à BMW.",
+          "es": "Se activa una vez por cada mensaje del cuadro de mandos que el coche transmite a BMW."
+        },
+        "tokens": [
+          {
+            "name": "warning",
+            "type": "string",
+            "title": {
+              "en": "Warning",
+              "nl": "Waarschuwing",
+              "de": "Warnung",
+              "fr": "Alerte",
+              "es": "Aviso"
+            },
+            "example": {
+              "en": "Washer fluid low",
+              "nl": "Ruitensproeiervloeistof bijna op",
+              "de": "Waschwasser fast leer",
+              "fr": "Niveau de lave-glace bas",
+              "es": "Nivel de líquido lavaparabrisas bajo"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car"
+          }
+        ]
+      },
+      {
+        "id": "came_home",
+        "title": {
+          "en": "The car came home",
+          "nl": "De auto is thuisgekomen",
+          "de": "Das Auto ist nach Hause gekommen",
+          "fr": "La voiture est rentrée à la maison",
+          "es": "El coche ha llegado a casa"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_at_home"
+          }
+        ]
+      },
+      {
+        "id": "left_home",
+        "title": {
+          "en": "The car left home",
+          "nl": "De auto is van huis vertrokken",
+          "de": "Das Auto ist von zu Hause weggefahren",
+          "fr": "La voiture a quitté la maison",
+          "es": "El coche ha salido de casa"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_at_home"
+          }
+        ]
+      },
+      {
+        "id": "locked",
+        "title": {
+          "en": "The car was locked",
+          "nl": "De auto werd op slot gedaan",
+          "de": "Das Auto wurde verriegelt",
+          "fr": "La voiture a été verrouillée",
+          "es": "Se ha bloqueado el coche"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_lock"
+          }
+        ]
+      },
+      {
+        "id": "unlocked",
+        "title": {
+          "en": "The car was unlocked",
+          "nl": "De auto werd van het slot gedaan",
+          "de": "Das Auto wurde entriegelt",
+          "fr": "La voiture a été déverrouillée",
+          "es": "Se ha desbloqueado el coche"
+        },
+        "hint": {
+          "en": "Also when only the driver's door was unlocked.",
+          "nl": "Ook als alleen het bestuurdersportier van het slot ging.",
+          "de": "Auch wenn nur die Fahrertür entriegelt wurde.",
+          "fr": "Aussi quand seule la porte conducteur a été déverrouillée.",
+          "es": "También cuando solo se ha desbloqueado la puerta del conductor."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_lock"
+          }
+        ]
+      },
+      {
+        "id": "charging_finished",
+        "title": {
+          "en": "The car finished charging",
+          "nl": "De auto is klaar met laden",
+          "de": "Das Auto ist fertig geladen",
+          "fr": "La voiture a fini de charger",
+          "es": "El coche ha terminado de cargar"
+        },
+        "hint": {
+          "en": "Starts within two minutes after Homey hears that the car stopped charging by itself; without live updates that can take half an hour or more. Pulling the cable out before that does not count.",
+          "nl": "Gaat af binnen twee minuten nadat Homey hoort dat de auto zelf gestopt is met laden; zonder live-updates kan dat een half uur of langer duren. Trek je de kabel er eerder uit, dan telt dat niet.",
+          "de": "Startet innerhalb von zwei Minuten, nachdem Homey erfährt, dass das Auto den Ladevorgang selbst beendet hat; ohne Live-Aktualisierung kann das eine halbe Stunde oder länger dauern. Ziehst du das Kabel vorher ab, zählt das nicht.",
+          "fr": "Se déclenche dans les deux minutes après que Homey a appris que la voiture a arrêté elle-même la charge ; sans mises à jour en direct, cela peut prendre une demi-heure ou plus. Débrancher le câble avant ne compte pas.",
+          "es": "Se activa en los dos minutos siguientes a que Homey sepa que el coche ha dejado de cargar por sí mismo; sin actualizaciones en directo puede tardar media hora o más. Desenchufar el cable antes no cuenta."
+        },
+        "tokens": [
+          {
+            "name": "battery",
+            "type": "number",
+            "title": {
+              "en": "Battery level",
+              "nl": "Batterijniveau",
+              "de": "Batteriestand",
+              "fr": "Niveau de batterie",
+              "es": "Nivel de batería"
+            },
+            "example": 80
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=ev_charging_state"
+          }
+        ]
+      },
+      {
+        "id": "charging_interrupted",
+        "title": {
+          "en": "Charging was interrupted",
+          "nl": "Het laden werd onderbroken",
+          "de": "Das Laden wurde unterbrochen",
+          "fr": "La charge a été interrompue",
+          "es": "Se ha interrumpido la carga"
+        },
+        "hint": {
+          "en": "Starts when the car reports a fault or an interruption while the cable is still connected.",
+          "nl": "Gaat af wanneer de auto een storing of onderbreking meldt terwijl de kabel nog aangesloten is.",
+          "de": "Startet, wenn das Auto eine Störung oder Unterbrechung meldet, während das Kabel noch eingesteckt ist.",
+          "fr": "Se déclenche quand la voiture signale un défaut ou une interruption alors que le câble est encore branché.",
+          "es": "Se activa cuando el coche informa de un fallo o una interrupción con el cable todavía enchufado."
+        },
+        "tokens": [
+          {
+            "name": "battery",
+            "type": "number",
+            "title": {
+              "en": "Battery level",
+              "nl": "Batterijniveau",
+              "de": "Batteriestand",
+              "fr": "Niveau de batterie",
+              "es": "Nivel de batería"
+            },
+            "example": 80
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=ev_charging_state"
+          }
+        ]
+      },
+      {
+        "id": "charge_details",
+        "title": {
+          "en": "Details of a charge are available",
+          "nl": "De gegevens van een laadbeurt zijn beschikbaar",
+          "de": "Die Daten eines Ladevorgangs sind verfügbar",
+          "fr": "Les détails d'une charge sont disponibles",
+          "es": "Los datos de una carga están disponibles"
+        },
+        "hint": {
+          "en": "BMW gives these some time after the charge, from ten minutes to several hours. A battery level of 0 can also mean that BMW did not give it.",
+          "nl": "BMW geeft deze enige tijd na het laden, van tien minuten tot enkele uren. Batterijniveau 0 kan ook betekenen dat BMW het niet doorgaf.",
+          "de": "BMW liefert sie erst einige Zeit nach dem Laden, zwischen zehn Minuten und mehreren Stunden später. Ein Batteriestand von 0 kann auch bedeuten, dass BMW ihn nicht mitgeteilt hat.",
+          "fr": "BMW les fournit quelque temps après la charge, de dix minutes à plusieurs heures. Un niveau de batterie de 0 peut aussi signifier que BMW ne l'a pas donné.",
+          "es": "BMW los facilita un tiempo después de la carga, entre diez minutos y varias horas. Un nivel de batería de 0 también puede significar que BMW no lo ha indicado."
+        },
+        "tokens": [
+          {
+            "name": "energy",
+            "type": "number",
+            "title": {
+              "en": "Energy from the grid (kWh)",
+              "nl": "Energie uit het net (kWh)",
+              "de": "Energie aus dem Netz (kWh)",
+              "fr": "Énergie du réseau (kWh)",
+              "es": "Energía de la red (kWh)"
+            },
+            "example": 42.5
+          },
+          {
+            "name": "from",
+            "type": "number",
+            "title": {
+              "en": "Battery level at the start",
+              "nl": "Batterijniveau bij het begin",
+              "de": "Batteriestand zu Beginn",
+              "fr": "Niveau de batterie au début",
+              "es": "Nivel de batería al principio"
+            },
+            "example": 20
+          },
+          {
+            "name": "to",
+            "type": "number",
+            "title": {
+              "en": "Battery level at the end",
+              "nl": "Batterijniveau aan het eind",
+              "de": "Batteriestand am Ende",
+              "fr": "Niveau de batterie à la fin",
+              "es": "Nivel de batería al final"
+            },
+            "example": 80
+          },
+          {
+            "name": "minutes",
+            "type": "number",
+            "title": {
+              "en": "Duration in minutes",
+              "nl": "Duur in minuten",
+              "de": "Dauer in Minuten",
+              "fr": "Durée en minutes",
+              "es": "Duración en minutos"
+            },
+            "example": 240
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=ev_charging_state"
+          }
+        ]
+      },
+      {
+        "id": "went_silent",
+        "title": {
+          "en": "The car stopped sending data",
+          "nl": "De auto stuurt geen gegevens meer",
+          "de": "Das Auto sendet keine Daten mehr",
+          "fr": "La voiture n'envoie plus de données",
+          "es": "El coche ha dejado de enviar datos"
+        },
+        "hint": {
+          "en": "Starts once, after the number of hours in the car's settings. An empty 12 V battery is a common cause.",
+          "nl": "Gaat één keer af, na het aantal uren in de instellingen van de auto. Een lege 12V-accu is een veelvoorkomende oorzaak.",
+          "de": "Startet einmal, nach der Anzahl Stunden in den Einstellungen des Autos. Eine leere 12-V-Batterie ist eine häufige Ursache.",
+          "fr": "Se déclenche une fois, après le nombre d'heures indiqué dans les paramètres de la voiture. Une batterie 12 V vide est une cause fréquente.",
+          "es": "Se activa una vez, tras el número de horas indicado en los ajustes del coche. Una batería de 12 V descargada es una causa habitual."
+        },
+        "tokens": [
+          {
+            "name": "hours",
+            "type": "number",
+            "title": {
+              "en": "Hours",
+              "nl": "Uren",
+              "de": "Stunden",
+              "fr": "Heures",
+              "es": "Horas"
+            },
+            "example": 72
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car"
+          }
+        ]
+      },
+      {
+        "id": "battery_below",
+        "title": {
+          "en": "The battery level dropped below a percentage",
+          "nl": "Het batterijniveau zakte onder een percentage",
+          "de": "Der Batteriestand ist unter einen Prozentwert gefallen",
+          "fr": "Le niveau de batterie est passé sous un pourcentage",
+          "es": "El nivel de batería ha bajado de un porcentaje"
+        },
+        "titleFormatted": {
+          "en": "The battery level dropped below [[limit]]",
+          "nl": "Het batterijniveau zakte onder [[limit]]",
+          "de": "Der Batteriestand ist unter [[limit]] gefallen",
+          "fr": "Le niveau de batterie est passé sous [[limit]]",
+          "es": "El nivel de batería ha bajado del [[limit]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=measure_battery"
+          },
+          {
+            "name": "limit",
+            "type": "number",
+            "title": {
+              "en": "Limit",
+              "nl": "Grens",
+              "de": "Grenze",
+              "fr": "Limite",
+              "es": "Límite"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 20,
+            "units": "%"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "Battery level",
+              "nl": "Batterijniveau",
+              "de": "Batteriestand",
+              "fr": "Niveau de batterie",
+              "es": "Nivel de batería"
+            },
+            "example": 20
+          }
+        ]
+      },
+      {
+        "id": "fuel_below",
+        "title": {
+          "en": "The fuel level dropped below a percentage",
+          "nl": "Het brandstofniveau zakte onder een percentage",
+          "de": "Der Kraftstoffstand ist unter einen Prozentwert gefallen",
+          "fr": "Le niveau de carburant est passé sous un pourcentage",
+          "es": "El nivel de combustible ha bajado de un porcentaje"
+        },
+        "titleFormatted": {
+          "en": "The fuel level dropped below [[limit]]",
+          "nl": "Het brandstofniveau zakte onder [[limit]]",
+          "de": "Der Kraftstoffstand ist unter [[limit]] gefallen",
+          "fr": "Le niveau de carburant est passé sous [[limit]]",
+          "es": "El nivel de combustible ha bajado del [[limit]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_fuel"
+          },
+          {
+            "name": "limit",
+            "type": "number",
+            "title": {
+              "en": "Limit",
+              "nl": "Grens",
+              "de": "Grenze",
+              "fr": "Limite",
+              "es": "Límite"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 15,
+            "units": "%"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "Fuel level",
+              "nl": "Brandstofniveau",
+              "de": "Kraftstoffstand",
+              "fr": "Niveau de carburant",
+              "es": "Nivel de combustible"
+            },
+            "example": 15
+          }
+        ]
+      },
+      {
+        "id": "range_below",
+        "title": {
+          "en": "The range dropped below a number of kilometres",
+          "nl": "Het bereik zakte onder een aantal kilometer",
+          "de": "Die Reichweite ist unter eine Anzahl Kilometer gefallen",
+          "fr": "L'autonomie est passée sous un certain nombre de kilomètres",
+          "es": "La autonomía ha bajado de un número de kilómetros"
+        },
+        "titleFormatted": {
+          "en": "The range dropped below [[limit]]",
+          "nl": "Het bereik zakte onder [[limit]]",
+          "de": "Die Reichweite ist unter [[limit]] gefallen",
+          "fr": "L'autonomie est passée sous [[limit]]",
+          "es": "La autonomía ha bajado de [[limit]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_range"
+          },
+          {
+            "name": "limit",
+            "type": "number",
+            "title": {
+              "en": "Limit",
+              "nl": "Grens",
+              "de": "Grenze",
+              "fr": "Limite",
+              "es": "Límite"
+            },
+            "min": 0,
+            "max": 2000,
+            "step": 1,
+            "value": 80,
+            "units": "km"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "Range",
+              "nl": "Bereik",
+              "de": "Reichweite",
+              "fr": "Autonomie",
+              "es": "Autonomía"
+            },
+            "example": 80
+          }
+        ]
+      },
+      {
+        "id": "electric_range_below",
+        "title": {
+          "en": "The electric range dropped below a number of kilometres",
+          "nl": "Het elektrische bereik zakte onder een aantal kilometer",
+          "de": "Die elektrische Reichweite ist unter eine Anzahl Kilometer gefallen",
+          "fr": "L'autonomie électrique est passée sous un certain nombre de kilomètres",
+          "es": "La autonomía eléctrica ha bajado de un número de kilómetros"
+        },
+        "titleFormatted": {
+          "en": "The electric range dropped below [[limit]]",
+          "nl": "Het elektrische bereik zakte onder [[limit]]",
+          "de": "Die elektrische Reichweite ist unter [[limit]] gefallen",
+          "fr": "L'autonomie électrique est passée sous [[limit]]",
+          "es": "La autonomía eléctrica ha bajado de [[limit]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_electric_range"
+          },
+          {
+            "name": "limit",
+            "type": "number",
+            "title": {
+              "en": "Limit",
+              "nl": "Grens",
+              "de": "Grenze",
+              "fr": "Limite",
+              "es": "Límite"
+            },
+            "min": 0,
+            "max": 1000,
+            "step": 1,
+            "value": 50,
+            "units": "km"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "Electric range",
+              "nl": "Elektrisch bereik",
+              "de": "Elektrische Reichweite",
+              "fr": "Autonomie électrique",
+              "es": "Autonomía eléctrica"
+            },
+            "example": 50
+          }
+        ]
+      },
+      {
+        "id": "service_below",
+        "title": {
+          "en": "The distance to service dropped below a number of kilometres",
+          "nl": "De afstand tot onderhoud zakte onder een aantal kilometer",
+          "de": "Die Strecke bis zum Service ist unter eine Anzahl Kilometer gefallen",
+          "fr": "La distance avant l'entretien est passée sous un certain nombre de kilomètres",
+          "es": "La distancia hasta el mantenimiento ha bajado de un número de kilómetros"
+        },
+        "titleFormatted": {
+          "en": "The distance to service dropped below [[limit]]",
+          "nl": "De afstand tot onderhoud zakte onder [[limit]]",
+          "de": "Die Strecke bis zum Service ist unter [[limit]] gefallen",
+          "fr": "La distance avant l'entretien est passée sous [[limit]]",
+          "es": "La distancia hasta el mantenimiento ha bajado de [[limit]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_service_distance"
+          },
+          {
+            "name": "limit",
+            "type": "number",
+            "title": {
+              "en": "Limit",
+              "nl": "Grens",
+              "de": "Grenze",
+              "fr": "Limite",
+              "es": "Límite"
+            },
+            "min": 0,
+            "max": 50000,
+            "step": 1,
+            "value": 1500,
+            "units": "km"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "Distance to service",
+              "nl": "Afstand tot onderhoud",
+              "de": "Strecke bis zum Service",
+              "fr": "Distance avant l'entretien",
+              "es": "Distancia hasta el mantenimiento"
+            },
+            "example": 1500
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "is_locked",
+        "title": {
+          "en": "The car !{{is|is not}} locked",
+          "nl": "De auto !{{is|is niet}} vergrendeld",
+          "de": "Das Auto !{{ist|ist nicht}} verriegelt",
+          "fr": "La voiture !{{est|n'est pas}} verrouillée",
+          "es": "El coche !{{está|no está}} bloqueado"
+        },
+        "hint": {
+          "en": "Gives an error when the car drove since it last reported its lock: then nobody knows.",
+          "nl": "Geeft een fout als de auto gereden heeft sinds die zijn slot het laatst doorgaf: dan weet niemand het.",
+          "de": "Gibt einen Fehler aus, wenn das Auto gefahren ist, seit es seine Verriegelung zuletzt gemeldet hat: Dann weiß es niemand.",
+          "fr": "Renvoie une erreur si la voiture a roulé depuis qu'elle a signalé l'état de son verrouillage pour la dernière fois : personne ne le sait alors.",
+          "es": "Da un error si el coche ha circulado desde la última vez que informó de su bloqueo: entonces nadie lo sabe."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_lock"
+          }
+        ]
+      },
+      {
+        "id": "is_secure",
+        "title": {
+          "en": "The car !{{is|is not}} locked and fully closed",
+          "nl": "De auto !{{is|is niet}} vergrendeld en helemaal gesloten",
+          "de": "Das Auto !{{ist|ist nicht}} verriegelt und ganz geschlossen",
+          "fr": "La voiture !{{est|n'est pas}} verrouillée et entièrement fermée",
+          "es": "El coche !{{está|no está}} bloqueado y totalmente cerrado"
+        },
+        "hint": {
+          "en": "Gives an error when the car drove since it last reported its lock, doors and windows: then nobody knows.",
+          "nl": "Geeft een fout als de auto gereden heeft sinds die zijn slot, portieren en ramen het laatst doorgaf: dan weet niemand het.",
+          "de": "Gibt einen Fehler aus, wenn das Auto gefahren ist, seit es Verriegelung, Türen und Fenster zuletzt gemeldet hat: Dann weiß es niemand.",
+          "fr": "Renvoie une erreur si la voiture a roulé depuis qu'elle a signalé l'état de son verrouillage, de ses portes et de ses vitres pour la dernière fois : personne ne le sait alors.",
+          "es": "Da un error si el coche ha circulado desde la última vez que informó de su bloqueo, sus puertas y sus ventanillas: entonces nadie lo sabe."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_lock"
+          }
+        ]
+      },
+      {
+        "id": "is_open",
+        "title": {
+          "en": "A part of the car !{{is|is not}} open",
+          "nl": "Een onderdeel van de auto !{{is|is niet}} open",
+          "de": "Ein Teil des Autos !{{ist|ist nicht}} offen",
+          "fr": "Un élément de la voiture !{{est|n'est pas}} ouvert",
+          "es": "Una parte del coche !{{está|no está}} abierta"
+        },
+        "titleFormatted": {
+          "en": "[[part]] !{{is|is not}} open",
+          "nl": "[[part]] !{{is|is niet}} open",
+          "de": "[[part]] !{{ist|ist nicht}} offen",
+          "fr": "[[part]] !{{est|n'est pas}} en position ouverte",
+          "es": "[[part]] !{{está|no está}} en posición abierta"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car"
+          },
+          {
+            "type": "dropdown",
+            "name": "part",
+            "title": {
+              "en": "Part",
+              "nl": "Onderdeel",
+              "de": "Teil",
+              "fr": "Élément",
+              "es": "Parte"
+            },
+            "values": [
+              {
+                "id": "car_doors_open",
+                "title": {
+                  "en": "Any door",
+                  "nl": "Een portier",
+                  "de": "Eine Tür",
+                  "fr": "Une porte",
+                  "es": "Una puerta"
+                }
+              },
+              {
+                "id": "car_windows_open",
+                "title": {
+                  "en": "Any window",
+                  "nl": "Een raam",
+                  "de": "Ein Fenster",
+                  "fr": "Une vitre",
+                  "es": "Una ventanilla"
+                }
+              },
+              {
+                "id": "car_trunk_open",
+                "title": {
+                  "en": "The boot",
+                  "nl": "De kofferbak",
+                  "de": "Der Kofferraum",
+                  "fr": "Le coffre",
+                  "es": "El maletero"
+                }
+              },
+              {
+                "id": "car_hood_open",
+                "title": {
+                  "en": "The bonnet",
+                  "nl": "De motorkap",
+                  "de": "Die Motorhaube",
+                  "fr": "Le capot",
+                  "es": "El capó"
+                }
+              },
+              {
+                "id": "car_roof_open",
+                "title": {
+                  "en": "The roof",
+                  "nl": "Het dak",
+                  "de": "Das Dach",
+                  "fr": "Le toit",
+                  "es": "El techo"
+                }
+              }
+            ]
+          }
+        ],
+        "hint": {
+          "en": "Gives an error when the car did not report it, or not since its last drive for the doors. Any door or window counts as open as soon as one is, and as not open only when all are closed.",
+          "nl": "Geeft een fout als de auto het niet doorgaf, of voor de portieren niet sinds de laatste rit. Portieren en ramen samen gelden als open zodra er één open is, en als niet open als ze allemaal dicht zijn.",
+          "de": "Gibt einen Fehler aus, wenn das Auto es nicht gemeldet hat oder, bei den Türen, nicht seit der letzten Fahrt. Türen und Fenster zusammen gelten als offen, sobald eines offen ist, und als nicht offen, wenn alle geschlossen sind.",
+          "fr": "Renvoie une erreur si la voiture ne l'a pas signalé ou, pour les portes, pas depuis son dernier trajet. Les portes ou les vitres ensemble comptent comme ouvertes dès que l'une l'est, et comme non ouvertes si toutes sont fermées.",
+          "es": "Da un error si el coche no ha informado de ello o, en el caso de las puertas, no desde su último trayecto. Las puertas o ventanillas en conjunto cuentan como abiertas en cuanto una lo está, y como no abiertas si todas están cerradas."
+        }
+      },
+      {
+        "id": "is_home",
+        "title": {
+          "en": "The car !{{is|is not}} at home",
+          "nl": "De auto !{{is|is niet}} thuis",
+          "de": "Das Auto !{{ist|ist nicht}} zu Hause",
+          "fr": "La voiture !{{est|n'est pas}} à la maison",
+          "es": "El coche !{{está|no está}} en casa"
+        },
+        "hint": {
+          "en": "Needs the car's location, which you switch on in its settings.",
+          "nl": "Heeft de locatie van de auto nodig. Die zet je aan in de instellingen van de auto.",
+          "de": "Benötigt den Standort des Autos, den du in dessen Einstellungen einschaltest.",
+          "fr": "Nécessite la position de la voiture, que vous activez dans ses paramètres.",
+          "es": "Necesita la ubicación del coche, que se activa en sus ajustes."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_at_home"
+          }
+        ]
+      },
+      {
+        "id": "service_is_due",
+        "title": {
+          "en": "!{{A|No}} service item is due",
+          "nl": "Er is !{{een|geen}} onderhoudspunt aan de beurt",
+          "de": "Es ist !{{eine|keine}} Servicearbeit fällig",
+          "fr": "!{{Il y a un|Il n'y a pas de}} point d'entretien à faire",
+          "es": "!{{Hay|No hay}} un punto de mantenimiento pendiente"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_service_next"
+          }
+        ]
+      },
+      {
+        "id": "has_warning",
+        "title": {
+          "en": "The car !{{shows|does not show}} a warning",
+          "nl": "De auto toont !{{een|geen}} waarschuwing",
+          "de": "Das Auto zeigt !{{eine|keine}} Warnung",
+          "fr": "La voiture !{{affiche une alerte|n'affiche pas d'alerte}}",
+          "es": "El coche !{{muestra|no muestra}} un aviso"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car"
+          }
+        ]
+      },
+      {
+        "id": "has_tyres",
+        "title": {
+          "en": "The car !{{is|is not}} on a certain type of tyres",
+          "nl": "De auto !{{staat|staat niet}} op een bepaald soort banden",
+          "de": "Das Auto !{{fährt|fährt nicht}} auf einer bestimmten Reifenart",
+          "fr": "La voiture !{{roule|ne roule pas}} avec un certain type de pneus",
+          "es": "El coche !{{lleva|no lleva}} un tipo determinado de neumáticos"
+        },
+        "titleFormatted": {
+          "en": "The car !{{is|is not}} on [[season]]",
+          "nl": "De auto !{{staat|staat niet}} op [[season]]",
+          "de": "Das Auto !{{fährt|fährt nicht}} auf [[season]]",
+          "fr": "La voiture !{{roule|ne roule pas}} avec des [[season]]",
+          "es": "El coche !{{lleva|no lleva}} [[season]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car&capabilities=car_tyre_season"
+          },
+          {
+            "name": "season",
+            "type": "dropdown",
+            "title": {
+              "en": "Tyres",
+              "nl": "Banden",
+              "de": "Reifen",
+              "fr": "Pneus",
+              "es": "Neumáticos"
+            },
+            "values": [
+              {
+                "id": "summer",
+                "title": {
+                  "en": "summer tyres",
+                  "nl": "zomerbanden",
+                  "de": "Sommerreifen",
+                  "fr": "pneus été",
+                  "es": "neumáticos de verano"
+                }
+              },
+              {
+                "id": "winter",
+                "title": {
+                  "en": "winter tyres",
+                  "nl": "winterbanden",
+                  "de": "Winterreifen",
+                  "fr": "pneus hiver",
+                  "es": "neumáticos de invierno"
+                }
+              },
+              {
+                "id": "all_season",
+                "title": {
+                  "en": "all-season tyres",
+                  "nl": "vierseizoenenbanden",
+                  "de": "Ganzjahresreifen",
+                  "fr": "pneus toutes saisons",
+                  "es": "neumáticos para todo el año"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "is_silent",
+        "title": {
+          "en": "The car's data !{{is|is not}} older than a number of hours",
+          "nl": "De gegevens van de auto !{{zijn|zijn niet}} ouder dan een aantal uur",
+          "de": "Die Daten des Autos !{{sind|sind nicht}} älter als eine Anzahl Stunden",
+          "fr": "Les données de la voiture !{{datent|ne datent pas}} de plus d'un certain nombre d'heures",
+          "es": "Los datos del coche !{{tienen|no tienen}} más de un número de horas"
+        },
+        "titleFormatted": {
+          "en": "The car's data !{{is|is not}} older than [[hours]] hours",
+          "nl": "De gegevens van de auto !{{zijn|zijn niet}} ouder dan [[hours]] uur",
+          "de": "Die Daten des Autos !{{sind|sind nicht}} älter als [[hours]] Stunden",
+          "fr": "Les données de la voiture !{{datent|ne datent pas}} de plus de [[hours]] heures",
+          "es": "Los datos del coche !{{tienen|no tienen}} más de [[hours]] horas"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car"
+          },
+          {
+            "type": "number",
+            "name": "hours",
+            "title": {
+              "en": "Hours",
+              "nl": "Uren",
+              "de": "Stunden",
+              "fr": "Heures",
+              "es": "Horas"
+            },
+            "min": 1,
+            "max": 1000,
+            "step": 1,
+            "value": 72
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "refresh",
+        "title": {
+          "en": "Update the car's data",
+          "nl": "Werk de gegevens van de auto bij",
+          "de": "Die Daten des Autos aktualisieren",
+          "fr": "Mettre à jour les données de la voiture",
+          "es": "Actualizar los datos del coche"
+        },
+        "hint": {
+          "en": "Gets the latest data the car sent to BMW. It does not contact the car itself. BMW allows 50 requests a day: use this card a few times a day, not every few minutes.",
+          "nl": "Haalt de laatste gegevens op die de auto naar BMW stuurde. De auto zelf wordt niet benaderd. BMW staat 50 aanvragen per dag toe: gebruik deze kaart een paar keer per dag, niet om de paar minuten.",
+          "de": "Ruft die letzten Daten ab, die das Auto an BMW gesendet hat. Das Auto selbst wird nicht kontaktiert. BMW erlaubt 50 Anfragen pro Tag: Nutze diese Karte ein paar Mal am Tag, nicht alle paar Minuten.",
+          "fr": "Récupère les dernières données que la voiture a envoyées à BMW. La voiture elle-même n'est pas contactée. BMW autorise 50 requêtes par jour : utilisez cette carte quelques fois par jour, pas toutes les deux ou trois minutes.",
+          "es": "Obtiene los últimos datos que el coche ha enviado a BMW. No contacta con el propio coche. BMW permite 50 solicitudes al día: usa esta tarjeta unas pocas veces al día, no cada pocos minutos."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=car"
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "BMW or MINI",
+        "nl": "BMW of MINI",
+        "de": "BMW oder MINI",
+        "fr": "BMW ou MINI",
+        "es": "BMW o MINI"
+      },
+      "class": "car",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "capabilities": [
+        "car_odometer",
+        "car_data_time"
+      ],
+      "capabilitiesOptions": {
+        "car_tyre_pressure.front_left": {
+          "title": {
+            "en": "Tyre front left",
+            "nl": "Band linksvoor",
+            "de": "Reifen vorne links",
+            "fr": "Pneu avant gauche",
+            "es": "Neumático delantero izquierdo"
+          }
+        },
+        "car_tyre_pressure.front_right": {
+          "title": {
+            "en": "Tyre front right",
+            "nl": "Band rechtsvoor",
+            "de": "Reifen vorne rechts",
+            "fr": "Pneu avant droit",
+            "es": "Neumático delantero derecho"
+          }
+        },
+        "car_tyre_pressure.rear_left": {
+          "title": {
+            "en": "Tyre rear left",
+            "nl": "Band linksachter",
+            "de": "Reifen hinten links",
+            "fr": "Pneu arrière gauche",
+            "es": "Neumático trasero izquierdo"
+          }
+        },
+        "car_tyre_pressure.rear_right": {
+          "title": {
+            "en": "Tyre rear right",
+            "nl": "Band rechtsachter",
+            "de": "Reifen hinten rechts",
+            "fr": "Pneu arrière droit",
+            "es": "Neumático trasero derecho"
+          }
+        }
+      },
+      "images": {
+        "small": "/drivers/car/assets/images/small.png",
+        "large": "/drivers/car/assets/images/large.png",
+        "xlarge": "/drivers/car/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "connect"
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "options": {
+            "singular": false
+          },
+          "navigation": {
+            "prev": "connect",
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "repair": [
+        {
+          "id": "connect"
+        }
+      ],
+      "id": "car",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Data",
+            "nl": "Gegevens",
+            "de": "Daten",
+            "fr": "Données",
+            "es": "Datos"
+          },
+          "children": [
+            {
+              "id": "live",
+              "type": "checkbox",
+              "value": true,
+              "label": {
+                "en": "Live updates",
+                "nl": "Live-updates",
+                "de": "Live-Aktualisierung",
+                "fr": "Mises à jour en direct",
+                "es": "Actualizaciones en directo"
+              },
+              "hint": {
+                "en": "Receives changes as the car sends them. In your BMW account, CarData Stream must be on and the data selected under Configure data stream. BMW allows one live connection per account. Do not use another CarData app on the same account.",
+                "nl": "Ontvangt wijzigingen zodra de auto ze stuurt. In je BMW-account moet CarData-stream aanstaan en moeten de gegevens gekozen zijn bij Gegevensstream configureren. BMW staat één liveverbinding per account toe. Gebruik geen andere CarData-app met hetzelfde account.",
+                "de": "Empfängt Änderungen, sobald das Auto sie sendet. In deinem BMW-Konto muss CarData Stream eingeschaltet sein und die Daten müssen unter „Datenstream konfigurieren“ ausgewählt sein. BMW erlaubt eine Live-Verbindung pro Konto. Verwende keine andere CarData-App mit demselben Konto.",
+                "fr": "Reçoit les changements dès que la voiture les envoie. Dans votre compte BMW, CarData Stream doit être activé et les données sélectionnées sous « Configurer le flux de données ». BMW autorise une connexion en direct par compte. N'utilisez pas d'autre app CarData avec le même compte.",
+                "es": "Recibe los cambios en cuanto el coche los envía. En tu cuenta de BMW, «Transmisión de CarData» debe estar activada y los datos seleccionados en «Configurar el flujo de datos». BMW permite una conexión en directo por cuenta. No uses otra app de CarData con la misma cuenta."
+              }
+            },
+            {
+              "id": "silent_hours",
+              "type": "number",
+              "value": 72,
+              "min": 0,
+              "max": 1000,
+              "units": {
+                "en": "hours",
+                "nl": "uur",
+                "de": "Stunden",
+                "fr": "heures",
+                "es": "horas"
+              },
+              "label": {
+                "en": "Report missing data after",
+                "nl": "Meld ontbrekende gegevens na",
+                "de": "Fehlende Daten melden nach",
+                "fr": "Signaler l'absence de données après",
+                "es": "Avisar de la falta de datos tras"
+              },
+              "hint": {
+                "en": "Starts the Flow card \"The car stopped sending data\". 0 turns it off.",
+                "nl": "Start de Flow-kaart \"De auto stuurt geen gegevens meer\". Met 0 staat dit uit.",
+                "de": "Startet die Flow-Karte „Das Auto sendet keine Daten mehr“. 0 schaltet dies aus.",
+                "fr": "Déclenche la carte Flow « La voiture n'envoie plus de données ». 0 la désactive.",
+                "es": "Activa la tarjeta de Flow «El coche ha dejado de enviar datos». Con 0 se desactiva."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Location",
+            "nl": "Locatie",
+            "de": "Standort",
+            "fr": "Position",
+            "es": "Ubicación"
+          },
+          "children": [
+            {
+              "id": "location",
+              "type": "checkbox",
+              "value": false,
+              "label": {
+                "en": "Use the car's location",
+                "nl": "Gebruik de locatie van de auto",
+                "de": "Standort des Autos verwenden",
+                "fr": "Utiliser la position de la voiture",
+                "es": "Usar la ubicación del coche"
+              },
+              "hint": {
+                "en": "Shows how far the car is from home. The position itself is not saved or shown.",
+                "nl": "Toont hoe ver de auto van huis is. De positie zelf wordt niet bewaard of getoond.",
+                "de": "Zeigt, wie weit das Auto von zu Hause entfernt ist. Die Position selbst wird weder gespeichert noch angezeigt.",
+                "fr": "Indique à quelle distance de la maison se trouve la voiture. La position elle-même n'est ni enregistrée ni affichée.",
+                "es": "Muestra a qué distancia de casa está el coche. La posición en sí no se guarda ni se muestra."
+              }
+            },
+            {
+              "id": "home_radius",
+              "type": "number",
+              "value": 150,
+              "min": 50,
+              "max": 5000,
+              "units": "m",
+              "label": {
+                "en": "Counts as home within",
+                "nl": "Telt als thuis binnen",
+                "de": "Gilt als zu Hause innerhalb von",
+                "fr": "Considérée à la maison dans un rayon de",
+                "es": "Cuenta como en casa a menos de"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Car",
+            "nl": "Auto",
+            "de": "Auto",
+            "fr": "Voiture",
+            "es": "Coche"
+          },
+          "children": [
+            {
+              "id": "model",
+              "type": "label",
+              "label": {
+                "en": "Model",
+                "nl": "Model",
+                "de": "Modell",
+                "fr": "Modèle",
+                "es": "Modelo"
+              },
+              "value": "-"
+            },
+            {
+              "id": "drivetrain",
+              "type": "label",
+              "label": {
+                "en": "Drivetrain",
+                "nl": "Aandrijving",
+                "de": "Antrieb",
+                "fr": "Motorisation",
+                "es": "Propulsión"
+              },
+              "value": "-"
+            },
+            {
+              "id": "built",
+              "type": "label",
+              "label": {
+                "en": "Built",
+                "nl": "Bouwdatum",
+                "de": "Baudatum",
+                "fr": "Date de construction",
+                "es": "Fecha de fabricación"
+              },
+              "value": "-"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "widgets": {
+    "car": {
+      "name": {
+        "en": "BMW or MINI",
+        "nl": "BMW of MINI",
+        "de": "BMW oder MINI",
+        "fr": "BMW ou MINI",
+        "es": "BMW o MINI"
+      },
+      "height": 190,
+      "settings": [
+        {
+          "id": "device",
+          "type": "autocomplete",
+          "title": {
+            "en": "Car",
+            "nl": "Auto",
+            "de": "Auto",
+            "fr": "Voiture",
+            "es": "Coche"
+          },
+          "hint": {
+            "en": "Leave empty when you have one car.",
+            "nl": "Laat leeg als je één auto hebt.",
+            "de": "Leer lassen, wenn du nur ein Auto hast.",
+            "fr": "Laissez vide si vous n'avez qu'une voiture.",
+            "es": "Déjalo vacío si tienes un solo coche."
+          }
+        }
+      ],
+      "api": {
+        "get": {
+          "method": "GET",
+          "path": "/"
+        }
+      },
+      "id": "car"
+    }
+  },
+  "capabilities": {
+    "car_alarm": {
+      "type": "boolean",
+      "title": {
+        "en": "Alarm sounding",
+        "nl": "Alarm gaat af",
+        "de": "Alarm ausgelöst",
+        "fr": "Alarme déclenchée",
+        "es": "Alarma sonando"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/alarm.svg",
+      "insightsTitleTrue": {
+        "en": "Sounding",
+        "nl": "Gaat af",
+        "de": "Ausgelöst",
+        "fr": "Déclenchée",
+        "es": "Sonando"
+      },
+      "insightsTitleFalse": {
+        "en": "Silent",
+        "nl": "Stil",
+        "de": "Aus",
+        "fr": "Silencieuse",
+        "es": "En silencio"
+      }
+    },
+    "car_at_home": {
+      "type": "boolean",
+      "title": {
+        "en": "At home",
+        "nl": "Thuis",
+        "de": "Zu Hause",
+        "fr": "À la maison",
+        "es": "En casa"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/home.svg",
+      "insightsTitleTrue": {
+        "en": "Home",
+        "nl": "Thuis",
+        "de": "Zu Hause",
+        "fr": "À la maison",
+        "es": "En casa"
+      },
+      "insightsTitleFalse": {
+        "en": "Away",
+        "nl": "Weg",
+        "de": "Unterwegs",
+        "fr": "Absente",
+        "es": "Fuera"
+      }
+    },
+    "car_aux_attention": {
+      "type": "boolean",
+      "title": {
+        "en": "12 V battery needs attention",
+        "nl": "12V-accu vraagt aandacht",
+        "de": "12-V-Batterie prüfen",
+        "fr": "Batterie 12 V à contrôler",
+        "es": "Revisar la batería de 12 V"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/battery.svg",
+      "insightsTitleTrue": {
+        "en": "Needs attention",
+        "nl": "Vraagt aandacht",
+        "de": "Prüfen",
+        "fr": "À contrôler",
+        "es": "Revisar"
+      },
+      "insightsTitleFalse": {
+        "en": "Fine",
+        "nl": "In orde",
+        "de": "In Ordnung",
+        "fr": "En bon état",
+        "es": "Correcto"
+      }
+    },
+    "car_aux_charge": {
+      "type": "number",
+      "title": {
+        "en": "12 V battery level",
+        "nl": "Niveau 12V-accu",
+        "de": "Ladestand der 12-V-Batterie",
+        "fr": "Niveau de la batterie 12 V",
+        "es": "Nivel de la batería de 12 V"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/battery.svg",
+      "units": {
+        "en": "%",
+        "nl": "%",
+        "de": "%",
+        "fr": "%",
+        "es": "%"
+      },
+      "decimals": 0
+    },
+    "car_aux_voltage": {
+      "type": "number",
+      "title": {
+        "en": "12 V battery voltage",
+        "nl": "Spanning 12V-accu",
+        "de": "Spannung der 12-V-Batterie",
+        "fr": "Tension de la batterie 12 V",
+        "es": "Tensión de la batería de 12 V"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/battery.svg",
+      "units": {
+        "en": "V",
+        "nl": "V",
+        "de": "V",
+        "fr": "V",
+        "es": "V"
+      },
+      "decimals": 2
+    },
+    "car_battery_health": {
+      "type": "number",
+      "title": {
+        "en": "Battery health",
+        "nl": "Conditie batterij",
+        "de": "Batteriezustand",
+        "fr": "État de santé de la batterie",
+        "es": "Estado de salud de la batería"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/battery.svg",
+      "units": {
+        "en": "%",
+        "nl": "%",
+        "de": "%",
+        "fr": "%",
+        "es": "%"
+      },
+      "decimals": 0
+    },
+    "car_charge_energy": {
+      "type": "number",
+      "title": {
+        "en": "Energy of last charge",
+        "nl": "Energie laatste laadbeurt",
+        "de": "Energie des letzten Ladevorgangs",
+        "fr": "Énergie de la dernière charge",
+        "es": "Energía de la última carga"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/plug.svg",
+      "units": {
+        "en": "kWh",
+        "nl": "kWh",
+        "de": "kWh",
+        "fr": "kWh",
+        "es": "kWh"
+      },
+      "decimals": 2
+    },
+    "car_charge_minutes": {
+      "type": "number",
+      "title": {
+        "en": "Charging time left",
+        "nl": "Resterende laadtijd",
+        "de": "Restliche Ladezeit",
+        "fr": "Temps de charge restant",
+        "es": "Tiempo de carga restante"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/clock.svg",
+      "units": {
+        "en": "min",
+        "nl": "min",
+        "de": "min",
+        "fr": "min",
+        "es": "min"
+      },
+      "decimals": 0
+    },
+    "car_charge_power": {
+      "type": "number",
+      "title": {
+        "en": "Charging power",
+        "nl": "Laadvermogen",
+        "de": "Ladeleistung",
+        "fr": "Puissance de charge",
+        "es": "Potencia de carga"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/plug.svg",
+      "units": {
+        "en": "kW",
+        "nl": "kW",
+        "de": "kW",
+        "fr": "kW",
+        "es": "kW"
+      },
+      "decimals": 1
+    },
+    "car_charge_target": {
+      "type": "number",
+      "title": {
+        "en": "Charge limit",
+        "nl": "Laadlimiet",
+        "de": "Ladelimit",
+        "fr": "Limite de charge",
+        "es": "Límite de carga"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/battery.svg",
+      "units": {
+        "en": "%",
+        "nl": "%",
+        "de": "%",
+        "fr": "%",
+        "es": "%"
+      },
+      "decimals": 0
+    },
+    "car_climate": {
+      "type": "boolean",
+      "title": {
+        "en": "Preconditioning on",
+        "nl": "Voorklimatisering aan",
+        "de": "Vorklimatisierung an",
+        "fr": "Préclimatisation active",
+        "es": "Preclimatización activa"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/fan.svg",
+      "insightsTitleTrue": {
+        "en": "On",
+        "nl": "Aan",
+        "de": "An",
+        "fr": "Activée",
+        "es": "Activa"
+      },
+      "insightsTitleFalse": {
+        "en": "Off",
+        "nl": "Uit",
+        "de": "Aus",
+        "fr": "Désactivée",
+        "es": "Inactiva"
+      }
+    },
+    "car_data_time": {
+      "type": "string",
+      "title": {
+        "en": "Last data",
+        "nl": "Laatste gegevens",
+        "de": "Letzte Daten",
+        "fr": "Dernières données",
+        "es": "Últimos datos"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/clock.svg"
+    },
+    "car_distance_home": {
+      "type": "number",
+      "title": {
+        "en": "Distance from home",
+        "nl": "Afstand tot thuis",
+        "de": "Entfernung von zu Hause",
+        "fr": "Distance jusqu'à la maison",
+        "es": "Distancia a casa"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/home.svg",
+      "units": {
+        "en": "km",
+        "nl": "km",
+        "de": "km",
+        "fr": "km",
+        "es": "km"
+      },
+      "decimals": 1
+    },
+    "car_doors_open": {
+      "type": "boolean",
+      "title": {
+        "en": "Door open",
+        "nl": "Portier open",
+        "de": "Tür offen",
+        "fr": "Porte ouverte",
+        "es": "Puerta abierta"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/door.svg",
+      "insightsTitleTrue": {
+        "en": "Open",
+        "nl": "Open",
+        "de": "Offen",
+        "fr": "Ouverte",
+        "es": "Abierta"
+      },
+      "insightsTitleFalse": {
+        "en": "Closed",
+        "nl": "Gesloten",
+        "de": "Geschlossen",
+        "fr": "Fermée",
+        "es": "Cerrada"
+      }
+    },
+    "car_electric_range": {
+      "type": "number",
+      "title": {
+        "en": "Electric range",
+        "nl": "Elektrisch bereik",
+        "de": "Elektrische Reichweite",
+        "fr": "Autonomie électrique",
+        "es": "Autonomía eléctrica"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/range.svg",
+      "units": {
+        "en": "km",
+        "nl": "km",
+        "de": "km",
+        "fr": "km",
+        "es": "km"
+      },
+      "decimals": 0
+    },
+    "car_fuel": {
+      "type": "number",
+      "title": {
+        "en": "Fuel level",
+        "nl": "Brandstofniveau",
+        "de": "Kraftstoffstand",
+        "fr": "Niveau de carburant",
+        "es": "Nivel de combustible"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/fuel.svg",
+      "units": {
+        "en": "%",
+        "nl": "%",
+        "de": "%",
+        "fr": "%",
+        "es": "%"
+      },
+      "decimals": 0
+    },
+    "car_fuel_litres": {
+      "type": "number",
+      "title": {
+        "en": "Fuel in tank",
+        "nl": "Brandstof in tank",
+        "de": "Kraftstoff im Tank",
+        "fr": "Carburant dans le réservoir",
+        "es": "Combustible en el depósito"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/fuel.svg",
+      "units": {
+        "en": "L",
+        "nl": "L",
+        "de": "L",
+        "fr": "L",
+        "es": "L"
+      },
+      "decimals": 1
+    },
+    "car_hood_open": {
+      "type": "boolean",
+      "title": {
+        "en": "Bonnet open",
+        "nl": "Motorkap open",
+        "de": "Motorhaube offen",
+        "fr": "Capot ouvert",
+        "es": "Capó abierto"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/bonnet.svg",
+      "insightsTitleTrue": {
+        "en": "Open",
+        "nl": "Open",
+        "de": "Offen",
+        "fr": "Ouvert",
+        "es": "Abierto"
+      },
+      "insightsTitleFalse": {
+        "en": "Closed",
+        "nl": "Gesloten",
+        "de": "Geschlossen",
+        "fr": "Fermé",
+        "es": "Cerrado"
+      }
+    },
+    "car_inspection_date": {
+      "type": "string",
+      "title": {
+        "en": "Vehicle inspection due",
+        "nl": "Keuring vóór",
+        "de": "Hauptuntersuchung fällig",
+        "fr": "Contrôle technique avant",
+        "es": "Próxima inspección técnica"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/calendar.svg"
+    },
+    "car_lock": {
+      "type": "enum",
+      "title": {
+        "en": "Lock",
+        "nl": "Vergrendeling",
+        "de": "Verriegelung",
+        "fr": "Verrouillage",
+        "es": "Bloqueo"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/lock.svg",
+      "values": [
+        {
+          "id": "secured",
+          "title": {
+            "en": "Locked and secured",
+            "nl": "Vergrendeld en beveiligd",
+            "de": "Verriegelt und gesichert",
+            "fr": "Verrouillée et sécurisée",
+            "es": "Bloqueado y asegurado"
+          }
+        },
+        {
+          "id": "locked",
+          "title": {
+            "en": "Locked",
+            "nl": "Vergrendeld",
+            "de": "Verriegelt",
+            "fr": "Verrouillée",
+            "es": "Bloqueado"
+          }
+        },
+        {
+          "id": "partly",
+          "title": {
+            "en": "Partly locked",
+            "nl": "Deels vergrendeld",
+            "de": "Teilweise verriegelt",
+            "fr": "En partie verrouillée",
+            "es": "Bloqueado en parte"
+          }
+        },
+        {
+          "id": "unlocked",
+          "title": {
+            "en": "Unlocked",
+            "nl": "Ontgrendeld",
+            "de": "Entriegelt",
+            "fr": "Déverrouillée",
+            "es": "Desbloqueado"
+          }
+        }
+      ]
+    },
+    "car_moving": {
+      "type": "boolean",
+      "title": {
+        "en": "Driving",
+        "nl": "Rijdt",
+        "de": "Fährt",
+        "fr": "En route",
+        "es": "En marcha"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/car.svg",
+      "insightsTitleTrue": {
+        "en": "Driving",
+        "nl": "Rijdt",
+        "de": "Fährt",
+        "fr": "En route",
+        "es": "En marcha"
+      },
+      "insightsTitleFalse": {
+        "en": "Parked",
+        "nl": "Geparkeerd",
+        "de": "Geparkt",
+        "fr": "Garée",
+        "es": "Aparcado"
+      }
+    },
+    "car_odometer": {
+      "type": "number",
+      "title": {
+        "en": "Mileage",
+        "nl": "Kilometerstand",
+        "de": "Kilometerstand",
+        "fr": "Kilométrage",
+        "es": "Kilometraje"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/gauge.svg",
+      "units": {
+        "en": "km",
+        "nl": "km",
+        "de": "km",
+        "fr": "km",
+        "es": "km"
+      },
+      "decimals": 0
+    },
+    "car_range": {
+      "type": "number",
+      "title": {
+        "en": "Range",
+        "nl": "Bereik",
+        "de": "Reichweite",
+        "fr": "Autonomie",
+        "es": "Autonomía"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/range.svg",
+      "units": {
+        "en": "km",
+        "nl": "km",
+        "de": "km",
+        "fr": "km",
+        "es": "km"
+      },
+      "decimals": 0
+    },
+    "car_roof_open": {
+      "type": "boolean",
+      "title": {
+        "en": "Roof open",
+        "nl": "Dak open",
+        "de": "Dach offen",
+        "fr": "Toit ouvert",
+        "es": "Techo abierto"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/roof.svg",
+      "insightsTitleTrue": {
+        "en": "Open",
+        "nl": "Open",
+        "de": "Offen",
+        "fr": "Ouvert",
+        "es": "Abierto"
+      },
+      "insightsTitleFalse": {
+        "en": "Closed",
+        "nl": "Gesloten",
+        "de": "Geschlossen",
+        "fr": "Fermé",
+        "es": "Cerrado"
+      }
+    },
+    "car_service_distance": {
+      "type": "number",
+      "title": {
+        "en": "Distance to service",
+        "nl": "Afstand tot onderhoud",
+        "de": "Strecke bis zum Service",
+        "fr": "Distance avant l'entretien",
+        "es": "Distancia hasta el mantenimiento"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/wrench.svg",
+      "units": {
+        "en": "km",
+        "nl": "km",
+        "de": "km",
+        "fr": "km",
+        "es": "km"
+      },
+      "decimals": 0
+    },
+    "car_service_next": {
+      "type": "string",
+      "title": {
+        "en": "Next service item",
+        "nl": "Volgend onderhoudspunt",
+        "de": "Nächste Servicearbeit",
+        "fr": "Prochain point d'entretien",
+        "es": "Próximo punto de mantenimiento"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/wrench.svg"
+    },
+    "car_trunk_open": {
+      "type": "boolean",
+      "title": {
+        "en": "Boot open",
+        "nl": "Kofferbak open",
+        "de": "Kofferraum offen",
+        "fr": "Coffre ouvert",
+        "es": "Maletero abierto"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/boot.svg",
+      "insightsTitleTrue": {
+        "en": "Open",
+        "nl": "Open",
+        "de": "Offen",
+        "fr": "Ouvert",
+        "es": "Abierto"
+      },
+      "insightsTitleFalse": {
+        "en": "Closed",
+        "nl": "Gesloten",
+        "de": "Geschlossen",
+        "fr": "Fermé",
+        "es": "Cerrado"
+      }
+    },
+    "car_tyre_distance": {
+      "type": "number",
+      "title": {
+        "en": "Distance to new tyres",
+        "nl": "Afstand tot nieuwe banden",
+        "de": "Strecke bis zu neuen Reifen",
+        "fr": "Distance avant remplacement des pneus",
+        "es": "Distancia hasta el cambio de neumáticos"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/tyre.svg",
+      "units": {
+        "en": "km",
+        "nl": "km",
+        "de": "km",
+        "fr": "km",
+        "es": "km"
+      },
+      "decimals": 0
+    },
+    "car_tyre_pressure": {
+      "type": "number",
+      "title": {
+        "en": "Tyre pressure",
+        "nl": "Bandenspanning",
+        "de": "Reifendruck",
+        "fr": "Pression des pneus",
+        "es": "Presión de los neumáticos"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/tyre.svg",
+      "units": {
+        "en": "bar",
+        "nl": "bar",
+        "de": "bar",
+        "fr": "bar",
+        "es": "bar"
+      },
+      "decimals": 2
+    },
+    "car_tyre_season": {
+      "type": "enum",
+      "title": {
+        "en": "Tyres",
+        "nl": "Banden",
+        "de": "Reifen",
+        "fr": "Pneus",
+        "es": "Neumáticos"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/tyre.svg",
+      "values": [
+        {
+          "id": "summer",
+          "title": {
+            "en": "Summer tyres",
+            "nl": "Zomerbanden",
+            "de": "Sommerreifen",
+            "fr": "Pneus été",
+            "es": "Neumáticos de verano"
+          }
+        },
+        {
+          "id": "winter",
+          "title": {
+            "en": "Winter tyres",
+            "nl": "Winterbanden",
+            "de": "Winterreifen",
+            "fr": "Pneus hiver",
+            "es": "Neumáticos de invierno"
+          }
+        },
+        {
+          "id": "all_season",
+          "title": {
+            "en": "All-season tyres",
+            "nl": "Vierseizoenenbanden",
+            "de": "Ganzjahresreifen",
+            "fr": "Pneus toutes saisons",
+            "es": "Neumáticos para todo el año"
+          }
+        }
+      ]
+    },
+    "car_tyres_low": {
+      "type": "boolean",
+      "title": {
+        "en": "Tyre pressure low",
+        "nl": "Bandenspanning te laag",
+        "de": "Reifendruck zu niedrig",
+        "fr": "Pression des pneus trop basse",
+        "es": "Presión de los neumáticos baja"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/tyre.svg",
+      "insightsTitleTrue": {
+        "en": "Too low",
+        "nl": "Te laag",
+        "de": "Zu niedrig",
+        "fr": "Trop basse",
+        "es": "Demasiado baja"
+      },
+      "insightsTitleFalse": {
+        "en": "Normal",
+        "nl": "Normaal",
+        "de": "Normal",
+        "fr": "Normale",
+        "es": "Normal"
+      }
+    },
+    "car_tyres_worn": {
+      "type": "boolean",
+      "title": {
+        "en": "Tyres need attention",
+        "nl": "Banden vragen aandacht",
+        "de": "Reifen prüfen",
+        "fr": "Pneus à contrôler",
+        "es": "Revisar los neumáticos"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/tyre.svg",
+      "insightsTitleTrue": {
+        "en": "Need attention",
+        "nl": "Vragen aandacht",
+        "de": "Prüfen",
+        "fr": "À contrôler",
+        "es": "Revisar"
+      },
+      "insightsTitleFalse": {
+        "en": "Fine",
+        "nl": "In orde",
+        "de": "In Ordnung",
+        "fr": "En bon état",
+        "es": "Correcto"
+      }
+    },
+    "car_warning": {
+      "type": "string",
+      "title": {
+        "en": "Dashboard warning",
+        "nl": "Waarschuwing op dashboard",
+        "de": "Warnung im Cockpit",
+        "fr": "Alerte au tableau de bord",
+        "es": "Aviso en el cuadro de mandos"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/alarm.svg"
+    },
+    "car_windows_open": {
+      "type": "boolean",
+      "title": {
+        "en": "Window open",
+        "nl": "Raam open",
+        "de": "Fenster offen",
+        "fr": "Vitre ouverte",
+        "es": "Ventanilla abierta"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/window.svg",
+      "insightsTitleTrue": {
+        "en": "Open",
+        "nl": "Open",
+        "de": "Offen",
+        "fr": "Ouverte",
+        "es": "Abierta"
+      },
+      "insightsTitleFalse": {
+        "en": "Closed",
+        "nl": "Gesloten",
+        "de": "Geschlossen",
+        "fr": "Fermée",
+        "es": "Cerrada"
+      }
+    }
+  }
+}
